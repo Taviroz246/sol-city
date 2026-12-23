@@ -24,4 +24,4 @@ The owner goes by "Boss". Talk to him in casual Indonesian (gw/lo) and keep it s
 1. `python3 tests/run_all.py`
 2. For balance changes: `python3 tools/simulate.py '{"n":"a","near":1}'` and compare the minutes. The bot plays perfectly; people are slower.
 3. Look at a phone-sized screenshot (390x760) of what changed.
-4. Raise the version in the text "Prototipe 0.x" and tag it.
+4. Raise the version in the text "Prototipe 0.x" and name it in the commit message ("Pluto prototype 0.x").

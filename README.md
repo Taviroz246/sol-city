@@ -20,4 +20,4 @@ Buka `index.html` di browser. Satu file, tanpa internet, tanpa instalasi.
 | `tools/simulate.py` | Bot yang namatin Pluto, buat ngukur waktu |
 | `CLAUDE.md` | Panduan buat Claude Code |
 
-Versi lama ada di tag, misalnya `v0.12.1`.
+Tiap versi lama ada di riwayat commit, dari "Pluto prototype A" sampai yang terbaru.
