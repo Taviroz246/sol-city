@@ -68,7 +68,7 @@ summary{font:400 24px var(--px);padding:10px 0;cursor:pointer}
 <div class="ov" id="ov" hidden><div class="sheet" id="sheet"></div></div>
 <div id="fade"></div>
 <div id="title"><canvas id="tc"></canvas><div><h1>SOL<br>CITY</h1><p>Mulai dari Pluto yang gelap. Tujuannya: Matahari.</p></div>
- <div class="b"><button id="go">Mulai</button><small>Prototipe 0.9.2 · DN Labs</small></div></div>
+ <div class="b"><button id="go">Mulai</button><small>Prototipe 0.9.3 · DN Labs</small></div></div>
 <script>
 {
 'use strict';
@@ -317,7 +317,7 @@ let haze=0;const low=document.createElement('canvas');
 // seen from a hill, the low ground lies under a thin drifting haze; hills and tall rocks stand out of it
 function drawHaze(fx,fy,fw,fh){if(low.width!==fw||low.height!==fh){low.width=fw;low.height=fh}const q=low.getContext('2d'),I=q.createImageData(fw,fh),l=LV[0];
  for(let y=0;y<fh;y++)for(let x=0;x<fw;x++){const X=fx+x,Y=fy+y;if(!inb(X,Y))continue;const i=id(X,Y),v=l.G[i],o=(y*fw+x)*4;let a;if(l.H[i])a=0;else if(v===1)a=.16;else if(v===5)a=.3;else if(v===6)a=.2;else{a=1;for(let b=-1;b<2;b++)for(let c=-1;c<2;c++)if(inb(X+c,Y+b)&&l.H[id(X+c,Y+b)])a=.5}
-  a*=clamp((hyp(X+.5-S.x,Y+.5-S.y)-.9)/2.6,0,1);const n=vn(X/3.2+wt*.16,Y/2.4+wt*.05,91);a*=.47+n*.3;I.data[o]=140+n*32;I.data[o+1]=154+n*32;I.data[o+2]=210+n*25;I.data[o+3]=a*haze*255}
+  a*=clamp((hyp(X+.5-S.x,Y+.5-S.y)-.9)/2.6,0,1);const n=vn(X/3.2+wt*.16,Y/2.4+wt*.05,91);a*=.59+n*.26;I.data[o]=140+n*32;I.data[o+1]=154+n*32;I.data[o+2]=210+n*25;I.data[o+3]=a*haze*255}
  q.putImageData(I,0,0);g.imageSmoothingEnabled=true;g.drawImage(low,fx*TS,fy*TS,fw*TS,fh*TS)}
 let szW=0,szH=0,szD=0;const fit=()=>{if(cv.clientWidth&&(cv.clientWidth!==szW||cv.clientHeight!==szH||devicePixelRatio!==szD))size()};   // some viewers resize the frame without a resize event
 addEventListener('resize',size);
