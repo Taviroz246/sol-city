@@ -68,7 +68,7 @@ summary{font:400 24px var(--px);padding:10px 0;cursor:pointer}
 <div class="ov" id="ov" hidden><div class="sheet" id="sheet"></div></div>
 <div id="fade"></div>
 <div id="title"><canvas id="tc"></canvas><div><h1>SOL<br>CITY</h1><p>Mulai dari Pluto yang gelap. Tujuannya: Matahari.</p></div>
- <div class="b"><button id="go">Mulai</button><small>Prototipe 0.9.7 · DN Labs</small></div></div>
+ <div class="b"><button id="go">Mulai</button><small>Prototipe 0.9.8 · DN Labs</small></div></div>
 <script>
 {
 'use strict';
@@ -142,13 +142,15 @@ LV.push(cave(301,{a:[48,81,4],b:[36,74,4],c:[60,74,3.5],d:[24,66,4],e:[44,62,5],
 LV.push(cave(733,{a:[30,20,4],b:[20,32,4],c:[44,28,4.5],d:[16,48,4],e:[36,44,5],f:[60,38,4],g:[77,28,3.5],h:[52,56,5.5],i:[28,62,4],j:[72,52,4.5],k:[44,74,4.5],l:[66,72,4],m:[14,77,3.5],n:[83,82,3]},'ab ac bd ce cf fg de eh fj hj hk ki im kl ln gj',
  [[88,45,2.6,'j'],[38,89,2.8,'k']],[{x:30,y:17,side:1,w:0,to:1,at:[60.5,30.5],up:1}],
  [[3,28,10,200],[2,14,6,200],[3,4,0,0,1]],[[14,77],[84,82],[78,27],[89,44],[39,90]],[{x:87,y:46,i:'k3',c:300,t:'"Pintu gerbangnya terkunci empat potong peta. Satu kami simpan di utara, di seberang salju. Sisanya makin dekat ke Matahari."'},{x:37,y:88,i:'k4',c:300,t:'"Kalau lo baca ini, berarti lo masuk lebih dalam dari kami. Jangan berhenti di Pluto."'}]));
-const ROOMS=[null,{a:'camp',b:'mushB',c:'ribs',d:'pool',e:'stones',f:'drill',g:'moss',h:'skull',i:'vents',j:'cart',k:'ice',l:'statue',m:'eggs'},
- {a:'lamp',b:'mushP',c:'statue',d:'ribs',e:'lake',f:'ice',g:'eggs',h:'gate',i:'cart',j:'moss',k:'skull',l:'stones',m:'vents',n:'camp'}];
-for(const l of[1,2]){const v=LV[l],g=v.G,s0=id(v.port[0].x,v.port[0].y+v.port[0].side),z=rng(4400+l);v.lm=[];v.deco=new Map;
+// Pluto: ice and what the old expedition left. Five big landmarks a floor, at the entrance, the forks and the way down; '-' = ground and small things only.
+// kept for other planets: mushB, mushP, lake, moss, skull, vents, eggs
+const ROOMS=[null,{a:'camp',e:'ribs',f:'drill',h:'cart',l:'statue',b:'-ice',c:'-drill',d:'-pool',g:'-camp',i:'-stones',j:'-ribs',k:'-statue',m:'-ice'},
+ {a:'lamp',c:'ice',e:'pool',h:'gate',k:'stones',b:'-stones',d:'-ribs',f:'-drill',g:'-ice',i:'-cart',j:'-camp',l:'-ribs',m:'-ice',n:'-ice'}];
+for(const l of[1,2]){const v=LV[l],g=v.G,s0=id(v.port[0].x,v.port[0].y+v.port[0].side),z=rng(4400+l);v.lm=[];v.rm=[];v.deco=new Map;
  const flood=()=>{const m=new Uint8Array(N*N),q=[s0];m[s0]=1;let n=1;while(q.length){const c=q.pop();for(const d of[1,-1,N,-N])if(!m[c+d]&&!(g[c+d]&1)&&!v.nodeAt.has(c+d)){m[c+d]=1;n++;q.push(c+d)}}return n};let open=flood();
  const near=(x,y,d,a)=>a.some(o=>hyp(o.x-x,o.y-y)<d);
- for(const[k,t]of Object.entries(ROOMS[l])){const[cx,cy,q]=v.R[k],flat=t==='pool'||t==='lake',c=[];
-  for(let y=cy-7;y<=cy+7;y++)for(let x=cx-8;x<=cx+7;x++){const T=flat?[[-1,0],[0,0],[1,0],[2,0],[-1,-1],[0,-1],[1,-1],[2,-1]]:[[0,0],[1,0]];if(T.some(([a,b])=>!inb(x+a,y+b)||g[id(x+a,y+b)]||v.nodeAt.has(id(x+a,y+b))))continue;
+ for(const[k,w]of Object.entries(ROOMS[l])){const big=w[0]!=='-',t=big?w:w.slice(1),[cx,cy,q]=v.R[k],flat=t==='pool'||t==='lake',c=[];
+  v.rm.push({t,cx,cy,q});if(big)for(let y=cy-7;y<=cy+7;y++)for(let x=cx-8;x<=cx+7;x++){const T=flat?[[-1,0],[0,0],[1,0],[2,0],[-1,-1],[0,-1],[1,-1],[2,-1]]:[[0,0],[1,0]];if(T.some(([a,b])=>!inb(x+a,y+b)||g[id(x+a,y+b)]||v.nodeAt.has(id(x+a,y+b))))continue;
    if(near(x+.5,y,2.1,v.nodes)||near(x+.5,y,3.6,v.port)||near(x+.5,y,3,v.box))continue;const wall=!flat&&(g[id(x,y-1)]===1)+(g[id(x+1,y-1)]===1);c.push([hyp(x+.5-cx,y-cy)-(wall||0)*2.2,x,y])}
   for(const[,x,y]of c.sort((a,b)=>a[0]-b[0])){if(!flat){g[id(x,y)]=g[id(x+1,y)]=3;const n=flood();if(n!==open-2){g[id(x,y)]=g[id(x+1,y)]=0;continue}open=n}v.lm.push({t,x,y,k,flat,cx,cy,q});break}
   let n=5+q|0;for(let i=0;i<400&&n;i++){const x=Math.round(cx+(z()*2-1)*(q+2)),y=Math.round(cy+(z()*2-1)*(q+2)),j=id(x,y);if(!inb(x,y)||g[j]||v.nodeAt.has(j)||v.deco.has(j)||near(x,y,1.6,v.port)||near(x,y,1.2,v.box)||v.lm.some(o=>o.k===k&&Math.abs(o.x+.5-x)<(flat?3:1.6)&&Math.abs(o.y-y)<1.6))continue;v.deco.set(j,[t,z()]);n--}}}
@@ -310,7 +312,7 @@ const deco=(q,t,v,X,Y)=>{const r=(x,y,w,h,k)=>{q.fillStyle=k;q.fillRect(X+x,Y+y,
  else if(t==='ice'){for(const[x,y]of[[8,8],[18,13]]){r(x-1,y,6,16,O);r(x,y+1,4,14,'#8cc8f0');r(x,y+1,2,12,'#e6f8ff')}}
  else if(t==='vents'){r(8,12,16,10,O);r(10,14,12,6,'#6a8794');r(12,15,8,4,O)}
  else if(t==='eggs'){for(const[x,y]of f?[[6,10],[18,15]]:[[12,12]]){r(x-1,y-1,10,13,O);r(x,y,8,11,'#6fb04a');r(x+1,y+1,3,5,'#c6f78a')}}};
-function dress(c,cx,cy){const q=c.getContext('2d'),l=LV[S.lv];for(let j=0;j<CH;j++)for(let i=0;i<CH;i++){const x=cx*CH+i,y=cy*CH+j;if(!inb(x,y))continue;const m=l.lm.find(o=>hyp(o.cx-x,o.cy-y)<o.q+3.5);if(m&&!(G[id(x,y)]===1)){q.fillStyle=LMC[m.t][0];for(let b=0;b<4;b++)for(let a=0;a<4;a++){const d=hyp(m.cx-x-a/4,m.cy-y-b/4)/(m.q+3)+(h2(x*4+a,y*4+b,77)-.5)*.35;if(d<1){q.globalAlpha=d<.55?.34:.2;q.fillRect(i*TS+a*8,j*TS+b*8,8,8)}}q.globalAlpha=1}const e=l.deco.get(id(x,y));if(e)deco(q,e[0],e[1],i*TS,j*TS)}}
+function dress(c,cx,cy){const q=c.getContext('2d'),l=LV[S.lv];for(let j=0;j<CH;j++)for(let i=0;i<CH;i++){const x=cx*CH+i,y=cy*CH+j;if(!inb(x,y))continue;let m=null,md=1e9;for(const o of l.rm){const d=hyp(o.cx-x,o.cy-y);if(d<o.q+3.5&&d-o.q<md){md=d-o.q;m=o}}if(m&&!(G[id(x,y)]===1)){q.fillStyle=LMC[m.t][0];for(let b=0;b<4;b++)for(let a=0;a<4;a++){const d=hyp(m.cx-x-a/4,m.cy-y-b/4)/(m.q+3)+(h2(x*4+a,y*4+b,77)-.5)*.35;if(d<1){q.globalAlpha=d<.55?.34:.2;q.fillRect(i*TS+a*8,j*TS+b*8,8,8)}}q.globalAlpha=1}const e=l.deco.get(id(x,y));if(e)deco(q,e[0],e[1],i*TS,j*TS)}}
 const FLARE=mk(20,24,r=>{const O='#121833';r(3,20,14,3,'rgba(0,0,0,.4)');r(7,8,6,14,O);r(8,9,4,12,'#ff5d73');r(8,9,2,12,'#ffb0ba');r(8,16,4,2,'#fff3d8');r(4,18,12,4,O);r(5,19,10,2,'#8c93b4')});
 const HEAT=mk(36,40,r=>{const O='#121833';r(3,37,30,3,'rgba(0,0,0,.4)');r(5,31,6,7,O);r(25,31,6,7,O);r(6,32,4,4,'#8c93b4');r(26,32,4,4,'#8c93b4');
   r(4,14,28,19,O);r(6,16,24,15,'#9c5540');r(6,16,24,4,'#d98a64');r(6,27,24,4,'#64322e');r(7,17,6,2,'#f3b58e');r(6,23,24,2,'#ffb347');for(const x of[8,26])r(x,28,2,2,'#e8a27c');
