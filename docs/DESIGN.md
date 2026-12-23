@@ -1,0 +1,35 @@
+# Sol City: aturan yang berlaku (0.15)
+
+**Satu kalimat:** lo penambang yang mulai dari ujung Tata Surya yang gelap dan beku, bergerak planet demi planet mendekati Matahari, nyari kota yang hilang.
+
+Dokumen konsep lengkap dan riwayat keputusannya ada di Project Claude (`claude/sol-city-concept.md`). Kalau beda, yang terbaru di sana yang benar.
+
+## LOCKED (disetujui Boss, jangan diubah tanpa diminta)
+- Sudut kamera, rasa jalan, dan rasa nambang.
+- Tebal kabut di atas bukit.
+- Gua tanpa pole O2 dan tanpa panah pulang (panah muncul hanya saat O2 di bawah garis), supaya map dihafal.
+- 5 ciri besar per lantai gua, tersebar rata: yang terdekat sekitar 5 detik jalan.
+- Tanah base tidak diratakan; pemain menyesuaikan bangunan dengan map.
+- Tidak semua batu jadi bukit.
+- O2 habis = semua ore di tas hilang. Alat, uang, peta, dan isi gudang aman.
+- Maksimal 3 pole O2.
+- Makin mahal ore, makin lama ditambang.
+
+## Alur Pluto
+Frost Iron → jual → Tas 2 → Tholin Amber → Bor 2 → 3 bagian drone → pole O2 → Methane dan Meteor → Pemanas → cairin es gua → Smelter → Night Quartz → **rover** (10 Batang Quartz) → antena di bukit utara → gerbang → **mesin** (6 Batang Aurora) → 2 kunci palka → Bor 4 ($450 + 10 Batang Meteor) → 3 Charon Crystal → potongan peta → 60 bahan bakar → lepas landas → orbit Io ("Mendarat di update berikutnya").
+
+## Aturan penting
+- **Smelter:** 1 ore → 1 batang (jual 2× harga), 2 Methane → 1 bahan bakar. Makin pendek belt, makin cepat.
+- **Rover:** bak 40, tidak bisa masuk gua atau naik tangga, muatan aman saat O2 habis, bisa dipanggil ke base.
+- **Salju dalam:** hanya bisa dilewati rover.
+- **Aurora Ice:** meleleh 30 detik setelah yang pertama diambil.
+- **Suar:** mulai 3, maksimal 5, tidak mengisi O2.
+
+## Waktu
+Bot yang main sempurna: 34–42 menit, tergantung letak Smelter. Belum ada manusia yang menamatkan versi ini.
+
+## Berikutnya
+- Boss menamatkan Pluto dari awal, lalu 1–2 orang lain mencoba tanpa dijelaskan. Perbaiki dulu sebelum mulai Io.
+- Boss mungkin menggambar ore sendiri: PNG transparan 36×40 (penuh dan habis wajib), ikon 8×8 opsional. Taruh di `art/`.
+- Arah planet (ide Boss, masih dibahas): tiap planet berdiri sendiri dengan misi sendiri, makin kompleks. Usulan yang belum diputuskan: uang dan alat mulai dari nol di tiap planet.
+- "Perluas base" belum disetujui.

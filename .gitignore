@@ -1,0 +1,5 @@
+*.png
+!art/**/*.png
+sim_*.json
+__pycache__/
+.DS_Store
