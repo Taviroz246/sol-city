@@ -33,7 +33,7 @@ button[disabled]{background:#2a2a50;color:#8287b5;box-shadow:inset 0 -4px #1d1d3
 #menuB{pointer-events:auto;padding:0;min-width:48px;font-size:22px}
 #goal{margin-top:6px;background:rgba(20,19,46,.86);border-left:5px solid var(--amber);padding:7px 10px;font-size:15px;display:inline-block;max-width:100%}
 #lab{display:inline-block;margin-top:6px;background:#7a2a5c;padding:3px 8px;font:700 14px var(--px)}
-#toast{position:absolute;left:50%;top:27%;transform:translateX(-50%);width:max-content;max-width:86%;background:rgba(15,14,36,.94);border:2px solid var(--line);padding:9px 14px;text-align:center;opacity:0;transition:opacity .25s}
+#toast{position:absolute;left:50%;top:20%;transform:translateX(-50%);width:max-content;max-width:86%;background:rgba(15,14,36,.94);border:2px solid var(--line);padding:9px 14px;text-align:center;opacity:0;transition:opacity .25s}
 #toast.on{opacity:1}
 #act{position:absolute;left:10px;right:10px;bottom:16px;display:flex;gap:8px;justify-content:center}#act button{pointer-events:auto;flex:0 1 230px;font-size:18px;min-height:56px}
 </style>
@@ -72,7 +72,7 @@ summary{font:700 19px var(--px);padding:10px 0;cursor:pointer}
 {
 'use strict';
 // ===== every tunable number =====
-const D={size:96,walk:3.5,snow:.3,mist:4,baseR:4,refill:20,regrow:240,reserve:1.15,
+const D={size:96,walk:4.2,snow:.3,mist:4,baseR:4,refill:20,regrow:240,reserve:1.15,
  bag:[10,16,24],bagP:[50,350],tank:[90,150,240],tankP:[140,600],drill:[1.6,1.1,.8],drillP:[120,500],
  ore:[{n:'Frost Iron',v:2,c:['#eafcff','#9fc4dc','#56749c']},{n:'Tholin Amber',v:4,c:['#ffe2a0','#ff8a4a','#b23a4a']}],
  base:{x:48,y:85},cave:{x:51,y:44},wreck:{x:21,y:57}};
@@ -107,11 +107,11 @@ const nodes=[],nodeAt=new Map;{const r=rng(77),put=(k,n,lo,hi)=>{for(let t=0;t<9
 const solid=(x,y)=>{if(!inb(x,y)||G[id(x,y)]&1)return true;const o=nodeAt.get(id(x,y));return!!o&&o.q>0};
 
 // ===== state =====
-const fresh=()=>({v:1,x:D.base.x+.5,y:D.base.y+2.5,cash:0,bag:0,drill:0,tank:0,o2:D.tank[0],ore:[0,0],goal:0,time:0,sales:0,fails:0,trips:0,mined:0,earned:0,got:[0,0],seen:{},log:[],nd:nodes.map(o=>[o.m,0]),ex:'',snd:1,joy:0});
+const fresh=()=>({v:1,x:D.base.x+.5,y:D.base.y+2.5,cash:0,bag:0,drill:0,tank:0,o2:D.tank[0],ore:[0,0],goal:0,time:0,sales:0,fails:0,trips:0,mined:0,earned:0,got:[0,0],seen:{},log:[],nd:nodes.map(o=>[o.m,0]),ex:'',snd:1,joy:1,c2:1});
 let S=fresh(),ex=new Uint8Array(N*N),lab=false,running=false,paused=true,out=false;
 const carried=()=>S.ore[0]+S.ore[1],worth=()=>S.ore.reduce((a,n,i)=>a+n*D.ore[i].v,0);
 function pack(){let s='';for(let i=0;i<ex.length;i+=8){let b=0;for(let j=0;j<8;j++)b|=ex[i+j]<<j;s+=String.fromCharCode(b)}S.ex=btoa(s);S.nd=nodes.map(o=>[o.q,Math.round(o.t)]);return S}
-function use(o){S=Object.assign(fresh(),o);S.seen={...S.seen};ex.fill(0);try{const s=atob(S.ex||'');for(let i=0;i<s.length;i++)for(let j=0;j<8;j++)ex[i*8+j]=s.charCodeAt(i)>>j&1}catch(e){}
+function use(o){S=Object.assign(fresh(),o);S.seen={...S.seen};if(o.c2===undefined)S.joy=1;ex.fill(0);try{const s=atob(S.ex||'');for(let i=0;i<s.length;i++)for(let j=0;j<8;j++)ex[i*8+j]=s.charCodeAt(i)>>j&1}catch(e){}
  nodes.forEach((n,i)=>{n.q=S.nd[i]?S.nd[i][0]:n.m;n.t=S.nd[i]?S.nd[i][1]:0});stop();reveal();cam.x=S.x;cam.y=S.y;fogKey=''}
 function save(){if(!running)return;try{localStorage.setItem(lab?LABKEY:KEY,JSON.stringify(pack()))}catch(e){}}
 function stored(k){try{const o=JSON.parse(localStorage.getItem(k));return o&&o.v===1?o:null}catch(e){return null}}
@@ -181,7 +181,8 @@ const parts=[],floats=[],fly=[];
 const chips=(x,y,cs,n,f=1)=>{for(let i=0;i<n;i++){const a=Math.random()*6.28,v=(1+Math.random()*3)*f;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2*f,l:.4+Math.random()*.4,c:cs[i%cs.length],s:2+(Math.random()*2|0)})}};
 const say=(x,y,t,c)=>floats.push({x,y,t,c,l:1.3});
 let wt=0;const P={path:null,mine:null,mt:0,hits:0,dir:1,mv:false,ph:0,openShop:false};
-function stop(){P.path=null;P.mine=null;P.mt=0;P.hits=0;P.openShop=false}
+const aim=o=>{P.mine=o;P.mt=o.pr||0;P.hits=Math.floor(P.mt/D.drill[S.drill]*4)};let idle=0,target=null;
+function stop(){if(P.mine)P.mine.pr=P.mt;P.path=null;P.mine=null;P.mt=0;P.hits=0;P.openShop=false}
 function draw(){const sh=shake>0?shake*3:0,ox=Math.round((cam.x*TS-VW/2+(Math.random()-.5)*sh)*Sc)/Sc,oy=Math.round((cam.y*TS-VH/2+(Math.random()-.5)*sh)*Sc)/Sc;
  g.setTransform(Sc,0,0,Sc,0,0);g.imageSmoothingEnabled=false;g.fillStyle='#1b1a38';g.fillRect(0,0,VW,VH);
  g.setTransform(Sc,0,0,Sc,Math.round(-ox*Sc),Math.round(-oy*Sc));const C=CH*TS;
@@ -189,7 +190,7 @@ function draw(){const sh=shake>0?shake*3:0,ox=Math.round((cam.x*TS-VW/2+(Math.ra
  const bx=(D.base.x+.5)*TS,by=(D.base.y+.5)*TS;                                                             // base ring lamps
  for(let i=0;i<20;i++){const a=i/20*6.283,x=Math.round(bx+Math.cos(a)*D.baseR*TS),y=Math.round(by+Math.sin(a)*D.baseR*TS),on=(Math.floor(wt*5)-i+200)%20<3;g.fillStyle='#121833';g.fillRect(x-3,y-3,6,7);g.fillStyle=on?'#fff':'#48c9ee';g.fillRect(x-2,y-2,4,4)}
  const L=[];const vis=(x,y,m=3)=>Math.abs(x-cam.x)*TS<VW/2+m*TS&&Math.abs(y-cam.y)*TS<VH/2+m*TS;
- for(const o of nodes)if(ex[id(o.x,o.y)]&&vis(o.x,o.y))L.push([o.y+.95,()=>{const m=P.mine===o,j=m&&o.jt>0?Math.round((Math.random()-.5)*4):0;g.drawImage(ORE[o.k][o.q],o.x*TS-2+j,o.y*TS-7);if(o.q&&(wt*.8+o.x*.37)%2.4<.22){g.fillStyle='#fff';g.fillRect(o.x*TS+13,o.y*TS+5,7,1);g.fillRect(o.x*TS+16,o.y*TS+2,1,7)}
+ for(const o of nodes)if(ex[id(o.x,o.y)]&&vis(o.x,o.y))L.push([o.y+.95,()=>{const m=P.mine===o,z=m||(target===o&&!P.mine);if(z){const k=Math.round(Math.sin(wt*8)),X=o.x*TS-2-k,Y=o.y*TS-6-k,W=36+2*k,H=38+2*k;g.fillStyle='#ffb347';for(const[a,b,c,d]of[[0,0,9,3],[0,0,3,9],[W-9,0,9,3],[W-3,0,3,9],[0,H-3,9,3],[0,H-9,3,9],[W-9,H-3,9,3],[W-3,H-9,3,9]])g.fillRect(X+a,Y+b,c,d)}const j=m&&o.jt>0?Math.round((Math.random()-.5)*4):0;g.drawImage(ORE[o.k][o.q],o.x*TS-2+j,o.y*TS-7);if(o.q&&(wt*.8+o.x*.37)%2.4<.22){g.fillStyle='#fff';g.fillRect(o.x*TS+13,o.y*TS+5,7,1);g.fillRect(o.x*TS+16,o.y*TS+2,1,7)}
   if(m&&P.mt>0){g.fillStyle='#121230';g.fillRect(o.x*TS+2,o.y*TS-14,28,6);g.fillStyle='#ffb347';g.fillRect(o.x*TS+3,o.y*TS-13,Math.round(26*clamp(P.mt/D.drill[S.drill],0,1)),4)}}]);
  L.push([D.base.y+.9,()=>g.drawImage(SHIP,bx-56,(D.base.y+1)*TS-116)],[D.cave.y+.9,()=>g.drawImage(CAVE,(D.cave.x+.5)*TS-60,(D.cave.y+1)*TS-88)],[D.wreck.y+.9,()=>g.drawImage(WRECK,D.wreck.x*TS-42,(D.wreck.y+1)*TS-54)],[S.y,man]);
  L.sort((a,b)=>a[0]-b[0]).forEach(e=>e[1]());
@@ -218,17 +219,17 @@ function man(){const x=Math.round(S.x*TS),y=Math.round(S.y*TS+8),b=P.mv?Math.flo
 // ===== movement =====
 function route(ok,tx,ty){const s=id(Math.floor(S.x),Math.floor(S.y)),c=new Float32Array(N*N).fill(1e9),from=new Int32Array(N*N).fill(-1),q=new Heap;c[s]=0;q.push(0,s);let n=0;while(q.a.length&&n++<9000){const[,i]=q.pop(),x=i%N,y=i/N|0;if(ok(x,y)){const r=[];for(let j=i;j!==s&&j>=0;j=from[j])r.push([j%N,j/N|0]);return r.reverse()}
  for(const[a,b,w]of DIR){const X=x+a,Y=y+b;if(solid(X,Y)||(a&&b&&(solid(X,y)||solid(x,Y))))continue;const j=id(X,Y),e=c[i]+w*(G[j]===2?1/D.snow:1);if(e<c[j]-1e-4){c[j]=e;from[j]=i;q.push(e+hyp(tx-X,ty-Y),j)}}}return null}
-function goMine(o){if(o.q<1)return;if(carried()>=D.bag[S.bag]){toast('Tas penuh. Pulang dan jual dulu.');return}stop();P.path=route((x,y)=>Math.max(Math.abs(x-o.x),Math.abs(y-o.y))<=1,o.x,o.y);if(P.path)P.mine=o}
+function goMine(o){if(o.q<1)return;if(carried()>=D.bag[S.bag]){toast('Tas penuh. Pulang dan jual dulu.');return}stop();P.path=route((x,y)=>Math.max(Math.abs(x-o.x),Math.abs(y-o.y))<=1,o.x,o.y);if(P.path)aim(o)}
 const near=o=>Math.max(Math.abs(o.x+.5-S.x),Math.abs(o.y+.5-S.y))<1.62;
-const hitT=(x,y)=>solid(Math.floor(x),Math.floor(y)),blocked=(x,y)=>{const r=.27;for(const a of[-r,r])for(const b of[-r,r])if(hitT(x+a,y+b))return[Math.floor(x+a),Math.floor(y+b)];return null};
-function tap(px,py){const[x,y]=toWorld(px,py);let b=null,bd=1.05;for(const o of nodes){const d=hyp(o.x+.5-x,o.y+.35-y);if(o.q&&ex[id(o.x,o.y)]&&d<bd){bd=d;b=o}}if(b){sfx.ui();goMine(b);return}
- if(Math.abs(x-D.base.x-.5)<1.9&&y>D.base.y-2.6&&y<D.base.y+1.2){stop();if(inBase())return shop();P.path=route((a,b)=>hyp(a-D.base.x,b-D.base.y)<=2.3,D.base.x,D.base.y);P.openShop=true;return}
- let tx=clamp(Math.floor(x),0,N-1),ty=clamp(Math.floor(y),0,N-1);if(solid(tx,ty)){let m=9;for(let j=-2;j<=2;j++)for(let i=-2;i<=2;i++){const d=hyp(tx+i+.5-x,ty+j+.5-y);if(d<m&&!solid(tx+i,ty+j)){m=d;b=[tx+i,ty+j]}}if(!b)return;[tx,ty]=b}
- stop();P.path=route((a,b)=>a===tx&&b===ty,tx,ty);if(!P.path)toast('Nggak ada jalan ke sana.')}
+const hitT=(x,y)=>solid(Math.floor(x),Math.floor(y)),blocked=(x,y)=>{const r=.22;for(const a of[-r,r])for(const b of[-r,r])if(hitT(x+a,y+b))return[Math.floor(x+a),Math.floor(y+b)];return null};
+function tap(px,py,oreOnly){const[x,y]=toWorld(px,py);let b=null,bd=1.05;for(const o of nodes){const d=hyp(o.x+.5-x,o.y+.35-y);if(o.q&&ex[id(o.x,o.y)]&&d<bd){bd=d;b=o}}if(b){sfx.ui();goMine(b);return true}if(oreOnly)return false;
+ if(Math.abs(x-D.base.x-.5)<1.9&&y>D.base.y-2.6&&y<D.base.y+1.2){stop();if(inBase()){shop();return true}P.path=route((a,b)=>hyp(a-D.base.x,b-D.base.y)<=2.3,D.base.x,D.base.y);P.openShop=true;return true}
+ let tx=clamp(Math.floor(x),0,N-1),ty=clamp(Math.floor(y),0,N-1);if(solid(tx,ty)){let m=9;for(let j=-2;j<=2;j++)for(let i=-2;i<=2;i++){const d=hyp(tx+i+.5-x,ty+j+.5-y);if(d<m&&!solid(tx+i,ty+j)){m=d;b=[tx+i,ty+j]}}if(!b)return true;[tx,ty]=b}
+ stop();P.path=route((a,b)=>a===tx&&b===ty,tx,ty);if(!P.path)toast('Nggak ada jalan ke sana.');return true}
 let joy=null;const keys=new Set;
-cv.addEventListener('pointerdown',e=>{wake();if(joy||paused||out)return;joy={id:e.pointerId,sx:e.clientX,sy:e.clientY,x:e.clientX,y:e.clientY,t:performance.now(),follow:false};try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+cv.addEventListener('pointerdown',e=>{wake();if(paused||out)return;joy={id:e.pointerId,sx:e.clientX,sy:e.clientY,x:e.clientX,y:e.clientY,t:performance.now(),follow:false,done:false};joy.done=tap(joy.x,joy.y,!!S.joy);try{cv.setPointerCapture(e.pointerId)}catch(_){}});
 cv.addEventListener('pointermove',e=>{if(joy&&e.pointerId===joy.id){joy.x=e.clientX;joy.y=e.clientY}});
-const up=e=>{if(!joy||e.pointerId!==joy.id)return;const j=joy;joy=null;if(e.type==='pointerup'&&!j.follow&&!paused&&!out)tap(j.x,j.y)};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('contextmenu',e=>e.preventDefault());
+const up=e=>{if(!joy||e.pointerId!==joy.id)return;const j=joy;joy=null;if(e.type==='pointerup'&&!j.follow&&!j.done&&!paused&&!out&&performance.now()-j.t<350)tap(j.x,j.y)};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('contextmenu',e=>e.preventDefault());
 const KM={w:[0,-1],arrowup:[0,-1],s:[0,1],arrowdown:[0,1],a:[-1,0],arrowleft:[-1,0],d:[1,0],arrowright:[1,0]};
 addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(k==='escape'){paused?($('ov').hidden||close()):menu();return}if(paused||out)return;wake();if(KM[k]){keys.add(k);e.preventDefault()}if(k==='e'&&!e.repeat){const o=nodes.filter(o=>o.q&&near(o)).sort((a,b)=>hyp(a.x+.5-S.x,a.y+.5-S.y)-hyp(b.x+.5-S.x,b.y+.5-S.y))[0];if(o)goMine(o);else if(inBase())shop()}});
 addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));addEventListener('blur',()=>keys.clear());
@@ -239,18 +240,23 @@ const need=()=>{const d=home[id(Math.floor(S.x),Math.floor(S.y))];return inBase(
 let wasIn=true,warnT=0,level=0,saveT=0,uiT=0;
 function tick(dt){S.time+=dt;let vx=0,vy=0;
  for(const k of keys){vx+=KM[k][0];vy+=KM[k][1]}
- if(joy){const d=hyp(joy.x-joy.sx,joy.y-joy.sy);if(!joy.follow&&(d>12||(!S.joy&&performance.now()-joy.t>190))){joy.follow=true;stop()}
-  if(joy.follow){if(S.joy){if(d>8){vx=joy.x-joy.sx;vy=joy.y-joy.sy}}else{const[x,y]=toWorld(joy.x,joy.y);if(hyp(x-S.x,y-S.y)>.45){vx=x-S.x;vy=y-S.y}}}}
+ if(joy){const d=hyp(joy.x-joy.sx,joy.y-joy.sy);if(!joy.follow&&d>(S.joy?5:14)){joy.follow=true;stop()}if(S.joy&&d>52){joy.sx=joy.x-(joy.x-joy.sx)/d*52;joy.sy=joy.y-(joy.y-joy.sy)/d*52}
+  if(joy.follow){if(S.joy){if(d>5){vx=joy.x-joy.sx;vy=joy.y-joy.sy}}else{const[x,y]=toWorld(joy.x,joy.y);if(hyp(x-S.x,y-S.y)>.45){vx=x-S.x;vy=y-S.y}}}}
  const slow=G[id(Math.floor(S.x),Math.floor(S.y))]===2?D.snow:1,sp=D.walk*slow*dt;P.mv=false;const ox=S.x,oy=S.y;
- if(vx||vy){if(P.path){P.path=null;P.openShop=false}const l=hyp(vx,vy);vx/=l;vy/=l;const bx=blocked(S.x+vx*sp,S.y);if(!bx)S.x+=vx*sp;const by=blocked(S.x,S.y+vy*sp);if(!by)S.y+=vy*sp;
+ if(vx||vy){if(P.path){P.path=null;P.openShop=false}const l=hyp(vx,vy);vx/=l;vy/=l;const ore=b=>{const o=b&&nodeAt.get(id(b[0],b[1]));return o&&o.q>0};
+  const bx=blocked(S.x+vx*sp,S.y);if(!bx)S.x+=vx*sp;const by=blocked(S.x,S.y+vy*sp);if(!by)S.y+=vy*sp;
+  if(bx&&!ore(bx)&&Math.abs(vy)<.6)for(const k of[-.35,.35,-.7,.7,-1,1])if(!blocked(S.x+vx*.12,S.y+k)&&!blocked(S.x,S.y+Math.sign(k)*sp)){S.y+=Math.sign(k)*sp*.8;break}
+  if(by&&!ore(by)&&Math.abs(vx)<.6)for(const k of[-.35,.35,-.7,.7,-1,1])if(!blocked(S.x+k,S.y+vy*.12)&&!blocked(S.x+Math.sign(k)*sp,S.y)){S.x+=Math.sign(k)*sp*.8;break}
   const moved=hyp(S.x-ox,S.y-oy)>sp*.3,o=[bx,by].map(b=>b&&nodeAt.get(id(b[0],b[1]))).find(o=>o&&o.q);        // pushing against ore mines it
-  if(o&&!moved){if(P.mine!==o&&carried()<D.bag[S.bag]){stop();P.mine=o}}else if(moved&&P.mine)stop();P.mv=moved;if(Math.abs(vx)>.2)P.dir=vx<0?-1:1}
+  if(o&&!moved){if(P.mine!==o&&carried()<D.bag[S.bag]){stop();aim(o)}}else if(moved&&P.mine)stop();P.mv=moved;if(Math.abs(vx)>.2)P.dir=vx<0?-1:1}
  else if(P.path){let left=sp;while(left>0&&P.path.length){const[tx,ty]=P.path[0],dx=tx+.5-S.x,dy=ty+.5-S.y,d=hyp(dx,dy);if(Math.abs(dx)>.05)P.dir=dx<0?-1:1;if(d<=left){S.x=tx+.5;S.y=ty+.5;left-=d;P.path.shift()}else{S.x+=dx/d*left;S.y+=dy/d*left;left=0}P.mv=true}
   if(!P.path.length){P.path=null;if(P.openShop){P.openShop=false;shop()}}}
  if(P.mv){const p=Math.floor(P.ph);P.ph+=dt*7*Math.max(slow,.5);if(Math.floor(P.ph)!==p)sfx.step();if(reveal())places();else if(Math.floor(ox)!==Math.floor(S.x)||Math.floor(oy)!==Math.floor(S.y))places()}
+ target=null;if(carried()<D.bag[S.bag]){let bd=9;for(const n of nodes)if(n.q&&near(n)){const d=hyp(n.x+.5-S.x,n.y+.5-S.y);if(d<bd){bd=d;target=n}}}
+ idle=P.mv||P.path||vx||vy||P.mine?0:idle+dt;if(target&&idle>.07&&level<2&&!paused){aim(target);idle=0}
  // mining
  const o=P.mine;if(o){o.jt=Math.max(0,(o.jt||0)-dt);if(!P.path){if(!near(o)||o.q<1)stop();else{const T=D.drill[S.drill],H=4;P.mt+=dt;const h=Math.floor(P.mt/T*H);if(h>P.hits){P.hits=h;o.jt=.09;shake=Math.max(shake,.45);sfx.hit(o.k);buzz(8);chips(o.x+.5,o.y+.5,D.ore[o.k].c,5)}
-  if(P.mt>=T){P.mt=0;P.hits=0;o.q--;shake=.9;buzz(22);chips(o.x+.5,o.y+.4,D.ore[o.k].c,14,1.4);S.ore[o.k]++;S.got[o.k]++;S.mined++;fly.push({x:o.x+.5,y:o.y+.3,k:o.k,t:0});sfx.ore(carried()-1);say(o.x+.5,o.y-.2,'+1 '+D.ore[o.k].n,D.ore[o.k].c[0]);if(!o.q)o.t=S.time;
+  if(P.mt>=T){P.mt=0;P.hits=0;o.q--;shake=.9;buzz(22);chips(o.x+.5,o.y+.4,D.ore[o.k].c,14,1.4);S.ore[o.k]++;S.got[o.k]++;S.mined++;fly.push({x:o.x+.5,y:o.y+.3,k:o.k,t:0});sfx.ore(carried()-1);say(o.x+.5,o.y-.2,'+1 '+D.ore[o.k].n,D.ore[o.k].c[0]);o.pr=0;if(!o.q)o.t=S.time;
    if(carried()>=D.bag[S.bag]){stop();sfx.full();toast('Tas penuh. Waktunya pulang.')}else if(!o.q)stop()}}}}
  for(const n of nodes)if(n.q<n.m&&S.time-n.t>D.regrow&&(n.q||true)&&P.mine!==n&&(Math.abs(n.x-S.x)>VW/TS/2+2||Math.abs(n.y-S.y)>VH/TS/2+2)){if(n.q===0||S.time-n.t>D.regrow*2){n.q=n.m;n.t=S.time}}
  // oxygen
@@ -265,7 +271,7 @@ function places(){const see=(k,p,r,t,b)=>{if(!S.seen[k]&&hyp(S.x-p.x-.5,S.y-p.y-
  if(!S.seen.snow&&G[id(Math.floor(S.x),Math.floor(S.y))]===2){S.seen.snow=1;toast('Salju tebal: jalan kaki jadi lambat banget. Butuh kendaraan.')}}
 
 // ===== goals =====
-const GOALS=[['Tap Frost Iron di dekat pesawat buat nambang',()=>S.mined>0],['Balik ke pesawat dan jual ore',()=>S.sales>0],['Kumpulin 50, beli Tas level 2',()=>S.bag>0],['Jelajah lebih jauh: cari kristal merah, Tholin Amber',()=>S.got[1]>0],['Beli Bor level 2 biar nambang lebih cepat',()=>S.drill>0],['Ikuti panah ungu: ada sinyal aneh di utara',()=>S.seen.cave],['Ikuti panah ungu: asap di sebelah barat',()=>S.seen.wreck]];
+const GOALS=[['Jalan ke Frost Iron di dekat pesawat, berhenti di sampingnya',()=>S.mined>0],['Balik ke pesawat dan jual ore',()=>S.sales>0],['Kumpulin 50, beli Tas level 2',()=>S.bag>0],['Jelajah lebih jauh: cari kristal merah, Tholin Amber',()=>S.got[1]>0],['Beli Bor level 2 biar nambang lebih cepat',()=>S.drill>0],['Ikuti panah ungu: ada sinyal aneh di utara',()=>S.seen.cave],['Ikuti panah ungu: asap di sebelah barat',()=>S.seen.wreck]];
 const goalPos=()=>S.goal===5?D.cave:S.goal===6?D.wreck:null;
 function goals(){let c=false;while(S.goal<GOALS.length&&GOALS[S.goal][1]()){S.goal++;c=true}if(c){uiT=0;if(S.goal===GOALS.length)S.log.push([Math.round(S.time),'tahap A tamat'])}}
 function fin(){sheet('Tahap A selesai',`<p>Lo udah lihat gua dan bangkai rover. Waktu main: ${mm(S.time)}, ${S.trips} ekspedisi, ${S.fails} kali kehabisan O2.</p><p><b>Yang mau gw tau:</b><br>1. Jalan dan nambangnya enak, atau ada yang kagok?<br>2. O2-nya bikin tegang, atau malah ganggu?<br>3. Lo pengen masuk gua itu nggak?</p><p>Map masih bisa dijelajahi terus.</p>`,[['Salin catatan main',copy],['Lanjut main',close,'q']])}
@@ -284,7 +290,7 @@ function copy(b){const t=`Sol City tahap A${lab?' (LAB)':''}\nMain ${mm(S.time)}
  Promise.resolve().then(()=>navigator.clipboard.writeText(t)).then(()=>b.textContent='Tersalin, tinggal tempel di chat').catch(()=>{const a=document.createElement('textarea');a.value=t;a.readOnly=true;a.style.cssText='width:100%;height:150px;font-size:16px;user-select:text;-webkit-user-select:text';b.replaceWith(a);a.select()})}
 function menu(){let sure=false;const L=[['+100 uang',()=>S.cash+=100],['+1.000 uang',()=>S.cash+=1000],['Tas level +',()=>S.bag=(S.bag+1)%3],['Bor level +',()=>S.drill=(S.drill+1)%3],['Tabung level +',()=>{S.tank=(S.tank+1)%3;S.o2=D.tank[S.tank]}],['O2 jadi 25%',()=>S.o2=D.tank[S.tank]*.25],['Isi tas',()=>{S.ore=[0,D.bag[S.bag]]}],['Buka peta',()=>{ex.fill(1);fogKey=''}],['Ke mulut gua',()=>go(D.cave)],['Ke bangkai rover',()=>go(D.wreck)]],go=p=>{S.x=p.x+.5;S.y=p.y+6.5;for(let i=0;i<8&&blocked(S.x,S.y);i++)S.y-=.5;stop();reveal();cam.x=S.x;cam.y=S.y;close()};
  sheet('Menu',`<div class="grid"><button class="q" id="mS">Suara: ${S.snd?'nyala':'mati'}</button><button class="q" id="mJ">Kontrol: ${S.joy?'joystick':'tap'}</button></div>
- <p style="color:var(--dim)">Tap tanah buat jalan, atau tahan dan geser. Tap ore buat nambang. Di PC: WASD dan E.</p>
+ <p style="color:var(--dim)">Joystick: geser jempol di mana aja di layar. Berhenti di samping ore, nambangnya otomatis. Tap ore dari jauh juga bisa. Di PC: WASD.</p>
  <details ${lab?'open':''}><summary>Test Lab</summary><p style="color:var(--dim)">Begitu dipakai, lo pindah ke save terpisah. Save asli aman.</p><div class="grid" id="mL">${L.map((l,i)=>`<button class="q" data-i="${i}">${l[0]}</button>`).join('')}</div></details>`,
  [['Lanjut main',close],['Salin catatan main',copy,'q'],...(lab?[['Keluar dari Test Lab',()=>{lab=false;use(stored(KEY)||fresh());wasIn=inBase();hud();close()},'q']]:[]),['Mulai dari awal',b=>{if(!sure){sure=true;b.textContent='Yakin? Tap lagi buat hapus';return}const o={snd:S.snd,joy:S.joy};use(Object.assign(fresh(),o));wasIn=true;save();hud();close()},'q']]);
  $('mS').onclick=()=>{S.snd^=1;wake();if(mas)mas.gain.value=S.snd?.5:0;$('mS').textContent='Suara: '+(S.snd?'nyala':'mati');save()};$('mJ').onclick=()=>{S.joy^=1;$('mJ').textContent='Kontrol: '+(S.joy?'joystick':'tap');save()};
@@ -311,7 +317,7 @@ addEventListener('pagehide',save);
  const mx=w*.5,my=h*.735;q.save();q.translate(Math.round(mx),Math.round(my));q.imageSmoothingEnabled=false;q.drawImage(PACK[1],-23,-32);q.drawImage(MAN[0],-13,-30);q.restore();r(mx-12,my,26,2,'#14132e')};paint();addEventListener('resize',()=>{if(!$('title').hidden)paint()})}
 function start(d){const s=d&&d.S||stored(KEY);if(s){use(s);$('go').textContent='Lanjut main'}else use(fresh());if(d&&d.lab){lab=true}
  $('go').onclick=()=>{wake();running=true;wasIn=inBase();$('title').hidden=true;$('hud').hidden=false;last=performance.now();hud();if(mas)mas.gain.value=S.snd?.5:0;
-  if(!S.time)sheet('Pluto, ujung Tata Surya','<p>Jauh di dekat Matahari, katanya ada kota yang hilang: Sol City. Lo berangkat dari sini, dengan bor tua dan tabung O2 kecil.</p><p>Nambang, pulang sebelum O2 habis, jual, terus upgrade. Kalau O2 habis di jalan, semua ore di tas hilang.</p>',[['Turun dari pesawat',close]]);else close()};requestAnimationFrame(frame)}
+  if(!S.time)sheet('Pluto, ujung Tata Surya','<p>Jauh di dekat Matahari, katanya ada kota yang hilang: Sol City. Lo berangkat dari sini, dengan bor tua dan tabung O2 kecil.</p><p><b>Geser jempol di mana aja buat jalan. Berhenti di samping ore, nambangnya otomatis.</b></p><p>Pulang sebelum O2 habis, jual, terus upgrade. Kalau O2 habis di jalan, semua ore di tas hilang.</p>',[['Turun dari pesawat',close]]);else close()};requestAnimationFrame(frame)}
 const hot=window.claude&&window.claude.hot;try{hot&&hot.snapshot&&hot.snapshot(()=>running?{S:pack(),lab}:{})}catch(e){}
 if(hot&&hot.ready)hot.ready(d=>start(d));else start(hot&&hot.data);
 window.__sol={get S(){return S},D,nodes,home,G,P,cam,ex,tap,goMine,tick,route,inBase,need,id,close,sell,get paused(){return paused},toCss:(x,y)=>[((x-cam.x)*TS+VW/2)/cssK,((y-cam.y)*TS+VH/2)/cssK]};
