@@ -74,8 +74,8 @@ summary{font:700 19px var(--px);padding:10px 0;cursor:pointer}
 // ===== every tunable number =====
 const D={size:96,walk:4.2,snow:.3,mist:4,baseR:4,refill:20,regrow:240,reserve:1.15,
  bag:[10,16,24],bagP:[50,350],tank:[90,150,240],tankP:[140,600],drill:[1.6,1.1,.8],drillP:[120,500],
- ore:[{n:'Frost Iron',v:2,c:['#eafcff','#9fc4dc','#56749c']},{n:'Tholin Amber',v:4,c:['#ffe2a0','#ff8a4a','#b23a4a'],gl:'255,110,50'},{n:'Night Quartz',v:8,need:1,c:['#ecd6ff','#a877ff','#5a34b8'],gl:'160,100,255'},{n:'Star Ice',v:14,need:2,c:['#ffffff','#7df3e6','#2a8fa8'],gl:'90,240,230'},
-  {n:'Charon Crystal',need:2,c:['#fff7c9','#ffd447','#d9742a'],gl:'255,210,90'},{n:'Dinding retak',need:1,c:['#b9cdf5','#676ca1','#343663']}],
+ ore:[{n:'Frost Iron',hard:1,v:2,c:['#eafcff','#9fc4dc','#56749c']},{n:'Tholin Amber',hard:1.3,v:4,c:['#ffe2a0','#ff8a4a','#b23a4a'],gl:'255,110,50'},{n:'Night Quartz',hard:1.9,v:8,need:1,c:['#ecd6ff','#a877ff','#5a34b8'],gl:'160,100,255'},{n:'Star Ice',hard:2.8,v:14,need:2,c:['#ffffff','#7df3e6','#2a8fa8'],gl:'90,240,230'},
+  {n:'Charon Crystal',hard:5,need:2,c:['#fff7c9','#ffd447','#d9742a'],gl:'255,210,90'},{n:'Dinding retak',hard:1.6,need:1,c:['#b9cdf5','#676ca1','#343663']}],
  poleP:[80,120,180],poleR:7,link:12,caveMist:3,
  base:{x:48,y:85},cave:{x:51,y:44},wreck:{x:21,y:57}};
 const N=D.size,TS=32,$=i=>document.getElementById(i),KEY='solcity_save_v1',LABKEY='solcity_lab_v1';
@@ -156,7 +156,7 @@ let nb;const noise=(d,v,f,q=1,w=0,type='bandpass')=>{if(!AC)return;if(!nb){nb=AC
  const s=AC.createBufferSource(),b=AC.createBiquadFilter(),g=AC.createGain(),a=AC.currentTime+w;s.buffer=nb;b.type=type;b.frequency.value=f;b.Q.value=q;g.gain.setValueAtTime(v,a);g.gain.exponentialRampToValueAtTime(.0008,a+d);s.connect(b).connect(g).connect(mas);s.start(a,Math.random()*.5,d+.05)};
 function ambient(){amb=AC.createGain();amb.gain.value=.05;amb.connect(mas);for(const[f,l]of[[55,.07],[82.6,.05],[110.4,.09],[164.8,.04]]){const o=AC.createOscillator(),g=AC.createGain(),m=AC.createOscillator(),k=AC.createGain();o.type='triangle';o.frequency.value=f;g.gain.value=.5;m.frequency.value=l;k.gain.value=.4;m.connect(k).connect(g.gain);o.connect(g).connect(amb);o.start();m.start()}}
 const PENT=[0,2,4,7,9],note=i=>392*2**((PENT[i%5]+12*(i/5|0))/12);
-const sfx={hit:k=>{noise(.07,.5,k?2400:1500,1.2);tone(k?210:150,.09,.35,'square',0,70);tone(k?1500:980,.05,.07,'triangle')},
+const sfx={hit:k=>{noise(.07,.5,[1500,2400,2900,3600,4200][k],1.2);tone([150,210,175,140,110][k],.09,.35,'square',0,60);tone([980,1500,1900,2500,3100][k],.05+k*.015,.07,'triangle')},
  ore:n=>{const f=note(n%15);tone(f,.32,.3);tone(f*2,.4,.12,'sine',.03);tone(f*3,.2,.04,'sine',.05)},
  full:()=>[0,2,4].forEach((n,i)=>tone(note(n+5),.5,.18,'triangle',i*.07)),sell:n=>{for(let i=0;i<Math.min(n,14);i++){tone(note(i),.18,.16,'square',i*.05);}tone(1568,.6,.2,'sine',Math.min(n,14)*.05)},
  buy:()=>[0,4,7,12,16].forEach((n,i)=>tone(262*2**(n/12),.4,.2,'triangle',i*.08)),step:()=>noise(.05,.07,700,.7),warn:()=>{tone(740,.12,.16,'square');tone(740,.12,.16,'square',.18)},
@@ -224,7 +224,9 @@ const parts=[],floats=[],fly=[];
 const chips=(x,y,cs,n,f=1)=>{for(let i=0;i<n;i++){const a=Math.random()*6.28,v=(1+Math.random()*3)*f;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2*f,l:.4+Math.random()*.4,c:cs[i%cs.length],s:2+(Math.random()*2|0)})}};
 const say=(x,y,t,c)=>floats.push({x,y,t,c,l:1.3});
 let wt=0;const P={path:null,mine:null,mt:0,hits:0,dir:1,mv:false,ph:0,openShop:false};
-const aim=o=>{P.mine=o;P.mt=o.pr||0;P.hits=Math.floor(P.mt/D.drill[S.drill]*4)};let idle=0,target=null;
+// harder ore takes longer: more blows at the same rhythm
+const dur=o=>D.drill[S.drill]*D.ore[o.k].hard,blows=o=>Math.round(4*D.ore[o.k].hard);
+const aim=o=>{P.mine=o;P.mt=o.pr||0;P.hits=Math.floor(P.mt/dur(o)*blows(o))};let idle=0,target=null;
 function stop(){if(P.mine)P.mine.pr=P.mt;P.path=null;P.mine=null;P.mt=0;P.hits=0;P.openShop=false;P.door=null}
 function draw(){const sh=shake>0?shake*3:0,ox=Math.round((cam.x*TS-VW/2+(Math.random()-.5)*sh)*Sc)/Sc,oy=Math.round((cam.y*TS-VH/2+(Math.random()-.5)*sh)*Sc)/Sc;
  g.setTransform(Sc,0,0,Sc,0,0);g.imageSmoothingEnabled=false;g.fillStyle='#1b1a38';g.fillRect(0,0,VW,VH);
@@ -238,7 +240,7 @@ function draw(){const sh=shake>0?shake*3:0,ox=Math.round((cam.x*TS-VW/2+(Math.ra
   if(near0){const d=hyp(near0.x-S.x,near0.y-S.y),X=S.x*TS-P.dir*9,Y=S.y*TS-10,q=46*(1-d/D.poleR)+2;line(near0.x*TS,near0.y*TS-22,X,Y,q,'#121833',5);line(near0.x*TS,near0.y*TS-22,X,Y,q,d>6?'#ffb347':'#8fe3ff',2.5)}}
  const L=[];const vis=(x,y,m=3)=>Math.abs(x-cam.x)*TS<VW/2+m*TS&&Math.abs(y-cam.y)*TS<VH/2+m*TS;
  for(const o of nodes)if(ex[id(o.x,o.y)]&&vis(o.x,o.y))L.push([o.y+.95,()=>{const m=P.mine===o,z=m||(target===o&&!P.mine);if(z){const k=Math.round(Math.sin(wt*8)),X=o.x*TS-2-k,Y=o.y*TS-6-k,W=36+2*k,H=38+2*k;g.fillStyle='#ffb347';for(const[a,b,c,d]of[[0,0,9,3],[0,0,3,9],[W-9,0,9,3],[W-3,0,3,9],[0,H-3,9,3],[0,H-9,3,9],[W-9,H-3,9,3],[W-3,H-9,3,9]])g.fillRect(X+a,Y+b,c,d)}const j=m&&o.jt>0?Math.round((Math.random()-.5)*4):0;g.drawImage(ORE[o.k][o.q],o.x*TS-2+j,o.y*TS-7);if(o.q&&(wt*.8+o.x*.37)%2.4<.22){g.fillStyle='#fff';g.fillRect(o.x*TS+13,o.y*TS+5,7,1);g.fillRect(o.x*TS+16,o.y*TS+2,1,7)}
-  if(m&&P.mt>0){g.fillStyle='#121230';g.fillRect(o.x*TS+2,o.y*TS-14,28,6);g.fillStyle='#ffb347';g.fillRect(o.x*TS+3,o.y*TS-13,Math.round(26*clamp(P.mt/D.drill[S.drill],0,1)),4)}}]);
+  if(m&&P.mt>0){g.fillStyle='#121230';g.fillRect(o.x*TS+2,o.y*TS-14,28,6);g.fillStyle='#ffb347';g.fillRect(o.x*TS+3,o.y*TS-13,Math.round(26*clamp(P.mt/dur(o),0,1)),4)}}]);
  if(!S.lv)L.push([D.base.y+.9,()=>g.drawImage(SHIP,bx-56,(D.base.y+1)*TS-116)],[D.cave.y+.9,()=>g.drawImage(CAVE,(D.cave.x+.5)*TS-60,(D.cave.y+1)*TS-88)],[D.wreck.y+.9,()=>g.drawImage(WRECK,D.wreck.x*TS-42,(D.wreck.y+1)*TS-54)]);L.push([S.y,man]);
  if(!S.lv)for(const p of S.poles)L.push([p.y,()=>g.drawImage(POLE[p.on?1:0],Math.round(p.x*TS-12),Math.round(p.y*TS-46))]);
  else{for(const p of LV[S.lv].port)if(ex[id(p.x,p.y)])L.push([p.y+.9,()=>g.drawImage(p.up?EXIT:HOLE,p.x*TS-16,p.up?(p.y+1)*TS-52:p.y*TS-8)]);for(const b of LV[S.lv].box)if(ex[id(b.x,b.y)])L.push([b.y+.8,()=>g.drawImage(BOX[S.seen[b.i]?1:0],b.x*TS,b.y*TS+2)])}
@@ -317,7 +319,7 @@ function tick(dt){S.time+=dt;let vx=0,vy=0;
  idle=P.mv||P.path||vx||vy||P.mine?0:idle+dt;if(target&&idle>.07&&level<2&&!paused){aim(target);idle=0}
  lockT-=dt;if(lockd&&!target&&idle>.15&&lockT<=0){lockT=2.4;sfx.no();say(lockd.x+.5,lockd.y-.2,locked(lockd),'#ff9aa2')}
  // mining
- const o=P.mine;if(o){o.jt=Math.max(0,(o.jt||0)-dt);if(!P.path){if(!near(o)||o.q<1)stop();else{const T=D.drill[S.drill],H=4;P.mt+=dt;const h=Math.floor(P.mt/T*H);if(h>P.hits){P.hits=h;o.jt=.09;shake=Math.max(shake,.45);sfx.hit(o.k===5?0:o.k);buzz(8);chips(o.x+.5,o.y+.5,D.ore[o.k].c,5)}
+ const o=P.mine;if(o){o.jt=Math.max(0,(o.jt||0)-dt);if(!P.path){if(!near(o)||o.q<1)stop();else{const T=dur(o),H=blows(o);P.mt+=dt;const h=Math.floor(P.mt/T*H);if(h>P.hits){P.hits=h;o.jt=.09;shake=Math.max(shake,.45);sfx.hit(o.k===5?0:o.k);buzz(8);chips(o.x+.5,o.y+.5,D.ore[o.k].c,5)}
   if(P.mt>=T){P.mt=0;P.hits=0;o.q--;shake=.9;buzz(22);chips(o.x+.5,o.y+.4,D.ore[o.k].c,14,1.4);o.pr=0;S.got[o.k]++;if(o.k===5){if(!o.q){sfx.wall();shake=2;buzz(60);chips(o.x+.5,o.y+.5,D.ore[5].c,34,1.8);say(o.x+.5,o.y-.2,'Ruang rahasia!','#8fe3ff');S.log.push([Math.round(S.time),'ruang rahasia lantai '+S.lv])}}
    else if(o.k===4){S.charon++;sfx.charon();buzz([40,40,80]);chips(o.x+.5,o.y+.4,D.ore[4].c,40,2);S.log.push([Math.round(S.time),'Charon Crystal '+S.charon]);o.t=S.time;stop();goals();save();S.charon===3?fin():sheet('Charon Crystal',`<p><b>Bahan mesin rover: ${Math.min(S.charon,3)}/3.</b></p><p>${S.charon<3?'Kristal ini hangat, padahal semua di sini beku. Nggak akan hilang walau O2 lo habis.':'Simpan yang ini. Pasti ada gunanya nanti.'}</p>`,[['Lanjut',close]]);return}
    else{S.ore[o.k]++;S.mined++;fly.push({x:o.x+.5,y:o.y+.3,k:o.k,t:0});sfx.ore(carried()-1);say(o.x+.5,o.y-.2,'+1 '+D.ore[o.k].n,D.ore[o.k].c[0])}if(!o.q)o.t=S.time;
@@ -346,8 +348,9 @@ let tt;function toast(t){$('toast').textContent=t;$('toast').classList.add('on')
 function sheet(t,h,b=[]){paused=true;joy=null;keys.clear();$('sheet').innerHTML=`<h2>${t}</h2>${h}<div class="grid" style="margin:0;grid-template-columns:1fr"></div>`;const d=$('sheet').lastChild;for(const[n,f,c]of b){const e=document.createElement('button');e.textContent=n;e.className=c||'';e.onclick=()=>{sfx.ui();f(e)};d.append(e)}$('ov').hidden=false;$('sheet').scrollTop=0}
 function close(){$('ov').hidden=true;paused=false;last=performance.now()}
 function sell(){const n=carried(),w=worth();if(!n)return;S.cash+=w;S.earned+=w;S.ore=[0,0,0,0];S.sales++;if(S.sales===1)S.log.push([Math.round(S.time),'jual pertama']);sfx.sell(n);buzz(30);say(D.base.x+.5,D.base.y-1.5,'+'+fmt(w),'#ffcf7a');chips(D.base.x+.5,D.base.y+.3,['#ffe2a0','#ffb347'],22,1.6);goals();hud();save()}
-const UP=[['bag','Tas',D.bag,D.bagP,v=>v+' slot'],['drill','Bor',D.drill,D.drillP,v=>String(v).replace('.',',')+' detik per ore'],['tank','Tabung O2',D.tank,D.tankP,v=>v+' detik']];
+const UP=[['bag','Tas',D.bag,D.bagP,v=>v+' slot'],['drill','Bor',D.drill,D.drillP,v=>'kecepatan '+Math.round(160/v)+'%'],['tank','Tabung O2',D.tank,D.tankP,v=>v+' detik']];
 function shop(){stop();let h=`<p>Uang lo: <b style="color:var(--amber)">${fmt(S.cash)}</b></p>`;UP.forEach(([k,n,L,Pz,f],i)=>{const l=S[k],mx=l>=2;h+=`<div class="it"><div><b>${n} ${l+1}</b><span>${f(L[l])}${mx?'':' → '+f(L[l+1])}</span></div><button id="u${i}" ${mx||S.cash<Pz[l]?'disabled':''}>${mx?'Maks':fmt(Pz[l])}</button></div>`});
+ {const L=D.ore.slice(0,4).map((o,k)=>S.got[k]?`<div style="display:grid;grid-template-columns:minmax(0,1fr) 88px 48px;gap:10px"><span style="color:var(--ink)">${o.n}</span><span>${(D.drill[S.drill]*o.hard).toFixed(1).replace('.',',')} detik</span><b style="font-size:16px;color:var(--amber);text-align:right">$${o.v}</b></div>`:'').join('');if(L)h+=`<div class="it" style="display:block"><b>Harga dan lama nambang</b>${L}</div>`}
  if(S.seen.cave){const l=S.npole;h+=`<div class="it"><div><b>Pole O2 ${l}/3</b><span>Isi napas dalam jarak ${D.poleR} tile. Pasang maksimal ${D.link} tile dari pesawat atau pole lain. Nggak bisa di gua.</span></div><button id="uP" ${l>2||S.cash<D.poleP[l]?'disabled':''}>${l>2?'Maks':fmt(D.poleP[l])}</button></div>`}
  sheet('Pesawat',h,[...(carried()?[[`Jual ${carried()} ore · +${fmt(worth())}`,()=>{sell();shop()}]]:[]),['Tutup',close,'q']]);
  if($('uP'))$('uP').onclick=()=>{const c=D.poleP[S.npole];if(S.npole>2||S.cash<c)return;S.cash-=c;S.npole++;S.log.push([Math.round(S.time),'Pole '+S.npole]);sfx.buy();buzz(40);goals();save();hud();shop()};
@@ -386,6 +389,6 @@ function start(d){const s=d&&d.S||stored(KEY);if(s){use(s);$('go').textContent='
   if(!S.time)sheet('Pluto, ujung Tata Surya','<p>Jauh di dekat Matahari, katanya ada kota yang hilang: Sol City. Lo berangkat dari sini, dengan bor tua dan tabung O2 kecil.</p><p><b>Geser jempol di mana aja buat jalan. Berhenti di samping ore, nambangnya otomatis.</b></p><p>Pulang sebelum O2 habis, jual, terus upgrade. Kalau O2 habis di jalan, semua ore di tas hilang.</p>',[['Turun dari pesawat',close]]);else close()};requestAnimationFrame(frame)}
 const hot=window.claude&&window.claude.hot;try{hot&&hot.snapshot&&hot.snapshot(()=>running?{S:pack(),lab}:{})}catch(e){}
 if(hot&&hot.ready)hot.ready(d=>start(d));else start(hot&&hot.data);
-window.__sol={LV,can,setLv,calcAir,pole,rope,travel,supplied,nearA,solid,get S(){return S},D,get nodes(){return nodes},home,get G(){return G},P,cam,get ex(){return ex},tap,goMine,tick,route,inBase,need,id,close,sell,get paused(){return paused},toCss:(x,y)=>[((x-cam.x)*TS+VW/2)/cssK,((y-cam.y)*TS+VH/2)/cssK]};
+window.__sol={dur,shop,LV,can,setLv,calcAir,pole,rope,travel,supplied,nearA,solid,get S(){return S},D,get nodes(){return nodes},home,get G(){return G},P,cam,get ex(){return ex},tap,goMine,tick,route,inBase,need,id,close,sell,get paused(){return paused},toCss:(x,y)=>[((x-cam.x)*TS+VW/2)/cssK,((y-cam.y)*TS+VH/2)/cssK]};
 }
 </script></body></html>
