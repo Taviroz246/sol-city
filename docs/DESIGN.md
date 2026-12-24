@@ -1,4 +1,4 @@
-# Sol City: aturan yang berlaku (0.17.1)
+# Sol City: aturan yang berlaku (0.18)
 
 **Satu kalimat:** lo penambang yang mulai dari ujung Tata Surya yang gelap dan beku, bergerak planet demi planet mendekati Matahari, nyari kota yang hilang.
 
@@ -24,6 +24,9 @@ Frost Iron → jual → Tas 2 → Tholin Amber → Bor 2 → 3 bagian drone → 
 - **Salju dalam:** hanya bisa dilewati rover.
 - **Aurora Ice:** meleleh 30 detik setelah yang pertama diambil.
 - **Drone:** hanya menuju titik ore yang masih ada isinya, dan pindah kalau titiknya keburu habis. Dia tidak mengurangi ore di map.
+- **Astronot (disetujui Boss, 0.18):** digambar dari bagian-bagian lewat `drawMan()`, tiga arah hadap. Tas, tabung, dan bor berubah bentuk tiap level. Bor dipegang dan diarahkan ke ore; posenya tidak boleh putus di antara dua ore.
+- **Suara (disetujui Boss, 0.18):** tiap ore punya suara bahan sendiri (`MAT`), tanpa nada yang makin naik. Ada bunyi masuk tas, masuk bak rover, dan masuk Gudang.
+- **Musik (disetujui Boss, 0.18):** satu loop untuk permukaan, satu untuk gua, dengan tombol sendiri di menu.
 - **Suar:** mulai 3, maksimal 5, tidak mengisi O2.
 
 ## Waktu

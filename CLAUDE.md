@@ -9,7 +9,7 @@ The owner goes by "Boss". Talk to him in casual Indonesian (gw/lo) and keep it s
 - Read `docs/DESIGN.md` before changing gameplay. Things marked LOCKED were approved by Boss; do not change them unless he asks.
 - Old saves must always load. When state changes, add a new `cNN` flag in `fresh()` and a migration in `use(o)`. Append new ore nodes at the END of a node list: saves store them by index.
 - Save keys are `solcity_save_v1` and `solcity_lab_v1`. Every game on the same github.io address shares browser storage, so never use another prefix and never clear storage you do not own. The same goes for a service worker's caches.
-- Hosted on GitHub Pages from `main`: a push goes live. `sw.js` keeps an offline copy; raise `solcity-1` there only when its file list changes.
+- Hosted on GitHub Pages from `main`: a push goes live. `sw.js` keeps an offline copy; raise the number in `solcity-2` there only when its file list changes.
 - When Boss says "jangan langsung dibuat ya", discuss only.
 
 ## Where things are in index.html

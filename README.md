@@ -2,7 +2,7 @@
 
 Game nambang dan jelajah luar angkasa buat HP. Mulai dari Pluto, bergerak planet demi planet ke arah Matahari, nyari kota yang hilang: Sol City.
 
-**Status:** prototipe 0.17.1. Pluto bisa dimainkan dari mendarat sampai lepas landas. Planet kedua (Io) belum dibuat.
+**Status:** prototipe 0.18. Pluto bisa dimainkan dari mendarat sampai lepas landas. Planet kedua (Io) belum dibuat.
 
 ## Cara main
 Buka `index.html` di browser. Satu file, tanpa internet, tanpa instalasi.
@@ -16,6 +16,7 @@ Buka `index.html` di browser. Satu file, tanpa internet, tanpa instalasi.
 |---|---|
 | `index.html` | Game-nya |
 | `manifest.webmanifest`, `sw.js`, `icons/` | Ikon Home Screen dan mode offline |
+| `music/` | Musik permukaan dan gua (dibuat `tools/make_music.py`) |
 | `docs/DESIGN.md` | Aturan game yang berlaku sekarang dan keputusan yang jangan diubah |
 | `tests/` | Tes otomatis di browser (`python3 tests/run_all.py`) |
 | `tools/simulate.py` | Bot yang namatin Pluto, buat ngukur waktu |
