@@ -1,4 +1,4 @@
-# Sol City: aturan yang berlaku (0.20)
+# Sol City: aturan yang berlaku (0.21)
 
 **Satu kalimat:** lo penambang yang mulai dari ujung Tata Surya yang gelap dan beku, bergerak planet demi planet mendekati Matahari, nyari kota yang hilang.
 
@@ -30,6 +30,8 @@ Frost Iron → jual → Tas 2 → Tholin Amber → Bor 2 → 3 bagian drone → 
 - **HUD (disetujui Boss, 0.20):** ikon tabung dan tas mengikuti level, bar tas berwarna sesuai isi, uang hanya muncul di base atau saat berubah, bar tujuan, dan tepi layar merah saat harus pulang.
 - **Bangunan (disetujui Boss, 0.20):** tidak pernah muncul paksa. Yang baru hanya memberi "!" di tombol Base dan kartu kabar singkat; pemain membangunnya sendiri lewat tombol Bangun, yang menyebut alasannya. Garasi baru ada setelah rover hidup. Smelter butuh Gudang.
 - **Bengkel (disetujui Boss, 0.20):** papan rancangan (`BP`), tidak pernah kosong. Belum ketahuan = siluet dan petunjuk samar; ketahuan = daftar bahan; jadi = centang. Barang baru yang dirakit di Bengkel harus masuk `BP`, lengkap dengan petunjuknya.
+- **Tampilan rover (disetujui Boss, 0.21):** depan, belakang, dan samping (`RVF`, `drawRover()`); muatan terlihat dari semua arah, dan rover yang diparkir tetap menghadap arah terakhirnya (`S.rv.f`).
+- **Smelter di Pluto tidak punya upgrade (keputusan Boss, 24 Des 2026):** Pluto itu pemanasan. Kecepatan, banyak drone, dan jalur yang rumit disimpan untuk planet kedua.
 - **Suar:** mulai 3, maksimal 5, tidak mengisi O2.
 
 ## Waktu
