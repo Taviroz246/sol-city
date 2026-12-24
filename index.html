@@ -582,11 +582,12 @@ function space(){const t=scn.t-6.6,W=cv.width/Sc0,H2=cv.height/Sc0,R=rng(9),q=(x
  const p=sm(t,0,5),py=H2*(1.02+p*.32),pr=150-p*40;disc(W*.42,py,pr,'#2c2045');disc(W*.42,py+3,pr-5,'#5b3f66');disc(W*.42-pr*.25,py+6,pr*.62,'#77557c');disc(W*.42+pr*.3,py-pr*.45,pr*.12,'#432e54');disc(W*.42-pr*.35,py-pr*.6,pr*.09,'#432e54');
  const X=W/2+Math.sin(wt*1.3)*3,Y=H2*(.82-.2*sm(t,0,2.6))+Math.sin(wt*2)*2;flame(g,X,Y+74,1,wt+9,8);for(let i=0;i<7;i++){const f=(wt*2.4+i/7)%1;g.globalAlpha=1-f;q(X-5+f*2,Y+58+f*56,10-f*7,8,['#fff7d8','#ffd447','#ff8a2e','#d9432a'][Math.min(3,f*4|0)]);g.globalAlpha=1}g.drawImage(SHIP,Math.round(X-56),Math.round(Y-58));
  g.font='400 30px "Jersey 25",monospace';g.textAlign='center';g.globalAlpha=sm(t,.4,1.2);g.fillStyle='#fff';g.fillText('Selamat tinggal, Pluto',W/2,H2*.93);g.globalAlpha=1;g.setTransform(1,0,0,1,0,0)}
-function man(){if(scn&&scn.k==='up'&&scn.t>1)return;if(S.ride){S.rv.d=P.dir;drawRover(S.x,S.y,P.dir,P.mv);return}const x=Math.round(S.x*TS),y=Math.round(S.y*TS+8),b=P.mv?Math.floor(P.ph)%2:0,w=P.mine&&P.mt>0;g.fillStyle='rgba(6,5,20,.45)';g.fillRect(x-10,y-3,20,5);if(P.mine)P.dir=P.mine.x+.5<S.x-.1?-1:P.mine.x+.5>S.x+.1?1:P.dir;
+function man(){if(scn&&scn.k==='up'&&scn.t>1)return;if(S.ride){S.rv.d=P.dir;drawRover(S.x,S.y,P.dir,P.mv);return}const x=Math.round(S.x*TS),y=Math.round(S.y*TS+8),b=P.mv?Math.floor(P.ph)%2:0,w=P.mine&&!P.path;g.fillStyle='rgba(6,5,20,.45)';g.fillRect(x-10,y-3,20,5);if(P.mine)P.dir=P.mine.x+.5<S.x-.1?-1:P.mine.x+.5>S.x+.1?1:P.dir;
  let dig=null,face=P.face||'down';if(P.mine){const X=P.mine.x+.5-S.x,Y=P.mine.y+.5-S.y,ax=Math.abs(X);face=ax>=Math.abs(Y)*.8?'side':Y<0?'up':'down';P.face=face;
-  if(w&&!P.path){const u=P.mt/dur(P.mine)*blows(P.mine)%1,p=u<.55?3-5.5*u/.55:-2.5+5.5*((u-.55)/.45)**2;dig={p,a:face==='side'?clamp(Math.atan2(Y,ax+.01),-.7,.7):(face==='up'?1:-1)*P.dir*clamp(X*P.dir/(Math.abs(Y)+.01),-.6,.6)}}}
+  if(w){const u=P.mt/dur(P.mine)*blows(P.mine)%1,p=u<.55?3-5.5*u/.55:-2.5+5.5*((u-.55)/.45)**2;dig={p,a:face==='side'?clamp(Math.atan2(Y,ax+.01),-.7,.7):(face==='up'?1:-1)*P.dir*clamp(X*P.dir/(Math.abs(Y)+.01),-.6,.6)};P.dl=dig;P.dt=wt}}
+ if(!dig&&P.dl&&!P.mv&&!P.hop&&!P.path&&wt-P.dt<.16)dig={p:-1,a:P.dl.a};        // one patch done, on to the next: keep the drill up
  g.save();g.translate(x,y-(P.hop?Math.round(Math.sin(P.hop.t*Math.PI)*P.hop.h*TS):0));if(face==='side')g.scale(P.dir,1);
- drawMan(g,{face,ph:P.ph,mv:P.mv,bag:S.bag,tank:S.tank,drill:S.drill,dig,heat:S.heater&&!S.open&&!S.lv&&!(melt&&melt.t>.65)});g.restore()}
+ P.dig=!!dig;drawMan(g,{face,ph:P.ph,mv:P.mv,bag:S.bag,tank:S.tank,drill:S.drill,dig,heat:S.heater&&!S.open&&!S.lv&&!(melt&&melt.t>.65)});g.restore()}
 
 // ===== movement =====
 function route(ok,tx,ty){const cl=LV[S.lv],s=id(Math.floor(S.x),Math.floor(S.y)),c=new Float32Array(N*N).fill(1e9),from=new Int32Array(N*N).fill(-1),q=new Heap;c[s]=0;q.push(0,s);let n=0;while(q.a.length&&n++<9000){const[,i]=q.pop(),x=i%N,y=i/N|0;if(ok(x,y)){const r=[];for(let j=i;j!==s&&j>=0;j=from[j])r.push([j%N,j/N|0]);return r.reverse()}
