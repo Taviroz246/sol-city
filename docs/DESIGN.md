@@ -1,4 +1,4 @@
-# Sol City: aturan yang berlaku (0.23)
+# Sol City: aturan yang berlaku (0.24)
 
 **Satu kalimat:** lo penambang yang mulai dari ujung Tata Surya yang gelap dan beku, bergerak planet demi planet mendekati Matahari, nyari kota yang hilang.
 
@@ -34,6 +34,7 @@ Frost Iron → jual → Tas 2 → Tholin Amber → Bor 2 → 3 bagian drone → 
 - **Smelter di Pluto tidak punya upgrade (keputusan Boss, 24 Des 2026):** Pluto itu pemanasan. Kecepatan, banyak drone, dan jalur yang rumit disimpan untuk planet kedua.
 - **Bahasa (keputusan Boss, 0.22):** semua teks di game bahasa Inggris, santai dan pendek. Istilah: Storage, Workshop, Drone Pad, Rover Garage, Heater, Bag, Drill, O2 Tank, Flare, Hatch, X Bar.
 - **Pembukaan dan mendarat (ide Boss, 0.22):** titik cahaya meledak jadi bintang, Pluto naik, pesawat keluar dari cahaya, lalu namanya jatuh satu per satu (`opening`). Start di game baru = pesawat mendarat dan astronot turun (`scn.k==='down'`). Tap untuk melewati. Perangkat dengan "reduce motion" langsung ke gambar akhir; tes memakai itu.
+- **Bor tua di gua lantai 1 (disetujui Boss, 0.24):** setelah kunci tim bor diambil, 5 Meteor Bar menyalakannya **sekali**. Bornya menjebol dinding timur, membuka ruangan berisi 8 titik Night Quartz, lalu mundur ke tempat semula dan mati, jadi tetap penanda jalan. Opsional. **Tidak ada Charon Crystal di sana.** Empat ciri besar lainnya tidak bisa dipakai.
 - **Suar:** mulai 3, maksimal 5, tidak mengisi O2.
 
 ## Waktu
