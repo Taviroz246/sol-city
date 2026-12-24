@@ -18,6 +18,7 @@ The owner goes by "Boss". Talk to him in casual Indonesian (gw/lo) and keep it s
 - `LV[0]` surface, `LV[1]`/`LV[2]` cave floors. `G` tiles: 0 ground, 1 rock, 2 snow, 3 object, 5 cliff face, 6 stairs. `H`: hilltop.
 - `l.air` = walking distance to oxygen, `airR` = the same for the rover.
 - `GOALS`: the goal line. Inserting a goal shifts indexes: update `goalPos()`, the names in `missions()`, and reset `S.goal` in the migration (it fast-forwards by itself).
+- `BP`: the workshop's plans (silhouette, known, done). `bwant()`/`BWHY`: when a building is offered and why. `newsTick()`: the passing news card. `PAGE`: menus with a header strip.
 - `scene()`: scripted scenes (rover, antenna, gate, lift-off). `doing()`: the one context button.
 - `window.__sol` exposes internals for tests and the bot.
 

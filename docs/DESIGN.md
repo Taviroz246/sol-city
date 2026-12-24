@@ -1,4 +1,4 @@
-# Sol City: aturan yang berlaku (0.18)
+# Sol City: aturan yang berlaku (0.20)
 
 **Satu kalimat:** lo penambang yang mulai dari ujung Tata Surya yang gelap dan beku, bergerak planet demi planet mendekati Matahari, nyari kota yang hilang.
 
@@ -27,6 +27,9 @@ Frost Iron → jual → Tas 2 → Tholin Amber → Bor 2 → 3 bagian drone → 
 - **Astronot (disetujui Boss, 0.18):** digambar dari bagian-bagian lewat `drawMan()`, tiga arah hadap. Tas, tabung, dan bor berubah bentuk tiap level. Bor dipegang dan diarahkan ke ore; posenya tidak boleh putus di antara dua ore.
 - **Suara (disetujui Boss, 0.18):** tiap ore punya suara bahan sendiri (`MAT`), tanpa nada yang makin naik. Ada bunyi masuk tas, masuk bak rover, dan masuk Gudang.
 - **Musik (disetujui Boss, 0.18):** satu loop untuk permukaan, satu untuk gua, dengan tombol sendiri di menu.
+- **HUD (disetujui Boss, 0.20):** ikon tabung dan tas mengikuti level, bar tas berwarna sesuai isi, uang hanya muncul di base atau saat berubah, bar tujuan, dan tepi layar merah saat harus pulang.
+- **Bangunan (disetujui Boss, 0.20):** tidak pernah muncul paksa. Yang baru hanya memberi "!" di tombol Base dan kartu kabar singkat; pemain membangunnya sendiri lewat tombol Bangun, yang menyebut alasannya. Garasi baru ada setelah rover hidup. Smelter butuh Gudang.
+- **Bengkel (disetujui Boss, 0.20):** papan rancangan (`BP`), tidak pernah kosong. Belum ketahuan = siluet dan petunjuk samar; ketahuan = daftar bahan; jadi = centang. Barang baru yang dirakit di Bengkel harus masuk `BP`, lengkap dengan petunjuknya.
 - **Suar:** mulai 3, maksimal 5, tidak mengisi O2.
 
 ## Waktu
