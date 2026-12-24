@@ -1,4 +1,4 @@
-# Sol City: aturan yang berlaku (0.22)
+# Sol City: aturan yang berlaku (0.23)
 
 **Satu kalimat:** lo penambang yang mulai dari ujung Tata Surya yang gelap dan beku, bergerak planet demi planet mendekati Matahari, nyari kota yang hilang.
 
