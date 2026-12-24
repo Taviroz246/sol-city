@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright as P
 from PIL import Image
 U=ROOT
 with P() as p:
-    b=p.chromium.launch();c=b.new_context(viewport={'width':390,'height':760},device_scale_factor=2,has_touch=True);g=c.new_page();E=[];g.on('pageerror',lambda e:E.append(str(e)+(e.stack or '')[-300:]));im=[]
+    b=p.chromium.launch();c=b.new_context(reduced_motion='reduce',viewport={'width':390,'height':760},device_scale_factor=2,has_touch=True);g=c.new_page();E=[];g.on('pageerror',lambda e:E.append(str(e)+(e.stack or '')[-300:]));im=[]
     def sh():g.screenshot(path='1.png');im.append(Image.open('1.png').convert('RGB').resize((390,760)))
     def ev(q):return g.evaluate("()=>{const s=__sol,S=s.S;"+q+"}")
     def at(x,y,extra=''):ev(f"S.x={x};S.y={y};s.cam.x={x};s.cam.y={y};S.o2=170;{extra}");g.wait_for_timeout(350)

@@ -3,7 +3,7 @@ ROOT=pathlib.Path(__file__).resolve().parents[1].as_uri()+'/'
 from playwright.sync_api import sync_playwright as P
 from PIL import Image
 with P() as p:
-    g=p.chromium.launch().new_context(viewport={'width':390,'height':760},device_scale_factor=2,has_touch=True).new_page();E=[];g.on('pageerror',lambda e:E.append(str(e)));im=[]
+    g=p.chromium.launch().new_context(reduced_motion='reduce',viewport={'width':390,'height':760},device_scale_factor=2,has_touch=True).new_page();E=[];g.on('pageerror',lambda e:E.append(str(e)));im=[]
     sh=lambda:(g.screenshot(path='1.png'),im.append(Image.open('1.png').convert('RGB').resize((390,760))))
     g.goto(ROOT+'index.html');g.wait_for_timeout(400);g.click('#go');g.click('#sheet button')
     st="(h)=>{Object.assign(__sol.S,{mined:9,sales:9,cash:30,goal:11,lv:0,open:0,heater:h,npole:1,bs:{store:2,bench:2},seen:{d1:1,cave:1,hill:1},x:51.5,y:46.9,o2:90,bag:1});for(let i=0;i<9216;i++)__sol.LV[0].ex[i]=1;__sol.cam.x=51.5;__sol.cam.y=47}"

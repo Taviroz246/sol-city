@@ -2,7 +2,7 @@
 
 Mobile-first mining and exploration game. One self-contained `index.html`: canvas 2D, Web Audio, no libraries, no network. The font (Jersey 25, OFL) is embedded.
 
-The owner goes by "Boss". Talk to him in casual Indonesian (gw/lo) and keep it short. In-game text is casual Indonesian too. He is not reading code: explain what changed in the game, not in the source.
+The owner goes by "Boss". Talk to him in casual Indonesian (gw/lo) and keep it short. In-game text is English since 0.22 (short, casual). He is not reading code: explain what changed in the game, not in the source.
 
 ## Hard rules
 - This game is separate from Star Colony / Starlode. Never touch that game, its repo or its docs from here.
@@ -19,6 +19,7 @@ The owner goes by "Boss". Talk to him in casual Indonesian (gw/lo) and keep it s
 - `l.air` = walking distance to oxygen, `airR` = the same for the rover.
 - `GOALS`: the goal line. Inserting a goal shifts indexes: update `goalPos()`, the names in `missions()`, and reset `S.goal` in the migration (it fast-forwards by itself).
 - `BP`: the workshop's plans (silhouette, known, done). `bwant()`/`BWHY`: when a building is offered and why. `newsTick()`: the passing news card. `PAGE`: menus with a header strip.
+- `opening`: the title film; `scn.k==='down'`: the landing of a new game. Both are skipped with `prefers-reduced-motion`, which the tests set (`reduced_motion='reduce'`).
 - `scene()`: scripted scenes (rover, antenna, gate, lift-off). `doing()`: the one context button.
 - `window.__sol` exposes internals for tests and the bot.
 
@@ -26,4 +27,4 @@ The owner goes by "Boss". Talk to him in casual Indonesian (gw/lo) and keep it s
 1. `python3 tests/run_all.py`
 2. For balance changes: `python3 tools/simulate.py '{"n":"a","near":1}'` and compare the minutes. The bot plays perfectly; people are slower.
 3. Look at a phone-sized screenshot (390x760) of what changed.
-4. Raise the version in the text "Prototipe 0.x" and name it in the commit message ("Pluto prototype 0.x").
+4. Raise the version in the text "Prototype 0.x" and name it in the commit message ("Pluto prototype 0.x").

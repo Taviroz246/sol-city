@@ -2,7 +2,7 @@ import pathlib
 from playwright.sync_api import sync_playwright as P
 U=pathlib.Path(__file__).resolve().parents[1].as_uri()+'/index.html'
 with P() as p:
-    g=p.chromium.launch().new_page(viewport={'width':390,'height':760},device_scale_factor=2);E=[];g.on('pageerror',lambda e:E.append(str(e)));g.goto(U);g.wait_for_timeout(300);g.click('#go');g.click('#sheet button')
+    g=p.chromium.launch().new_page(reduced_motion='reduce',viewport={'width':390,'height':760},device_scale_factor=2);E=[];g.on('pageerror',lambda e:E.append(str(e)));g.goto(U);g.wait_for_timeout(300);g.click('#go');g.click('#sheet button')
     r=g.evaluate("""()=>{const s=__sol,S=s.S,D=s.D,out={};S.built=1;S.bs.pad=2;S.sales=1;S.got[6]=S.got[0]=9;s.LV[0].ex.fill(1);S.o2=1e9;S.x=48.5;S.y=89.5;
      const near=k=>s.LV[0].nodes.filter(o=>o.k===k).sort((a,b)=>Math.hypot(a.x-D.base.x,a.y-D.base.y)-Math.hypot(b.x-D.base.x,b.y-D.base.y));
      const M=near(6);M[0].q=0;M[0].t=S.time;S.dr={k:6,c:null,t:0};

@@ -2,7 +2,7 @@ import pathlib
 ROOT=pathlib.Path(__file__).resolve().parents[1].as_uri()+'/'
 from playwright.sync_api import sync_playwright as P
 with P() as p:
-    b=p.chromium.launch();c=b.new_context(viewport={'width':390,'height':760},device_scale_factor=2,has_touch=True);g=c.new_page();E=[];g.on('pageerror',lambda e:E.append(str(e)+(e.stack or '')[-200:]));n=[0]
+    b=p.chromium.launch();c=b.new_context(reduced_motion='reduce',viewport={'width':390,'height':760},device_scale_factor=2,has_touch=True);g=c.new_page();E=[];g.on('pageerror',lambda e:E.append(str(e)+(e.stack or '')[-200:]));n=[0]
     def shot():n[0]+=1;g.screenshot(path=f'{n[0]}.png')
     g.goto(ROOT+'index.html');g.wait_for_timeout(600);g.click('#go');g.click('#sheet button')
     g.evaluate("Object.assign(__sol.S,{mined:9,sales:9,bag:1,drill:1,cash:300,goal:8,bs:{store:2,bench:2},seen:{d1:1,cave:1}});0")

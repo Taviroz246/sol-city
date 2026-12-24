@@ -1,4 +1,4 @@
-# Sol City: aturan yang berlaku (0.21)
+# Sol City: aturan yang berlaku (0.22)
 
 **Satu kalimat:** lo penambang yang mulai dari ujung Tata Surya yang gelap dan beku, bergerak planet demi planet mendekati Matahari, nyari kota yang hilang.
 
@@ -32,6 +32,8 @@ Frost Iron → jual → Tas 2 → Tholin Amber → Bor 2 → 3 bagian drone → 
 - **Bengkel (disetujui Boss, 0.20):** papan rancangan (`BP`), tidak pernah kosong. Belum ketahuan = siluet dan petunjuk samar; ketahuan = daftar bahan; jadi = centang. Barang baru yang dirakit di Bengkel harus masuk `BP`, lengkap dengan petunjuknya.
 - **Tampilan rover (disetujui Boss, 0.21):** depan, belakang, dan samping (`RVF`, `drawRover()`); muatan terlihat dari semua arah, dan rover yang diparkir tetap menghadap arah terakhirnya (`S.rv.f`).
 - **Smelter di Pluto tidak punya upgrade (keputusan Boss, 24 Des 2026):** Pluto itu pemanasan. Kecepatan, banyak drone, dan jalur yang rumit disimpan untuk planet kedua.
+- **Bahasa (keputusan Boss, 0.22):** semua teks di game bahasa Inggris, santai dan pendek. Istilah: Storage, Workshop, Drone Pad, Rover Garage, Heater, Bag, Drill, O2 Tank, Flare, Hatch, X Bar.
+- **Pembukaan dan mendarat (ide Boss, 0.22):** titik cahaya meledak jadi bintang, Pluto naik, pesawat keluar dari cahaya, lalu namanya jatuh satu per satu (`opening`). Start di game baru = pesawat mendarat dan astronot turun (`scn.k==='down'`). Tap untuk melewati. Perangkat dengan "reduce motion" langsung ke gambar akhir; tes memakai itu.
 - **Suar:** mulai 3, maksimal 5, tidak mengisi O2.
 
 ## Waktu

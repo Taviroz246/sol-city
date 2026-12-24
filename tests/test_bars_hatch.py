@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright as P
 from PIL import Image
 U=ROOT
 with P() as p:
-    b=p.chromium.launch();c=b.new_context(viewport={'width':390,'height':760},device_scale_factor=2,has_touch=True);g=c.new_page();E=[];g.on('pageerror',lambda e:E.append(str(e)+(e.stack or '')[-300:]));im=[]
+    b=p.chromium.launch();c=b.new_context(reduced_motion='reduce',viewport={'width':390,'height':760},device_scale_factor=2,has_touch=True);g=c.new_page();E=[];g.on('pageerror',lambda e:E.append(str(e)+(e.stack or '')[-300:]));im=[]
     sh=lambda:(g.screenshot(path='1.png'),im.append(Image.open('1.png').convert('RGB').resize((390,760))))
     base="mined:9,sales:9,cash:500,open:1,heater:1,bag:1,drill:2,tank:2,built:1,sown:1,dr:{k:1,c:null,t:0},npole:1,poles:[],bs:{store:2,bench:2,pad:2,garage:1,smelt:2},x:48.5,y:88.5,o2:150"
     # old 0.10 saves: one that has been to floor 2, one that has not; and one that owns drill 4

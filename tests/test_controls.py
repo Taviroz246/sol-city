@@ -4,7 +4,7 @@ import asyncio
 from playwright.async_api import async_playwright as A
 async def main():
  async with A() as p:
-  b=await p.chromium.launch();c=await b.new_context(viewport={'width':390,'height':760},device_scale_factor=2,has_touch=True,is_mobile=True)
+  b=await p.chromium.launch();c=await b.new_context(reduced_motion='reduce',viewport={'width':390,'height':760},device_scale_factor=2,has_touch=True,is_mobile=True)
   g=await c.new_page();E=[];g.on('pageerror',lambda e:E.append(str(e)))
   # an old v1 save, tap control, must survive and move to the joystick
   await g.goto(ROOT+'tests/old/v1.html');await g.wait_for_timeout(300);await g.click('#go');await g.click('#sheet button');await g.evaluate("__sol.S.bs={store:2};__sol.S.bp={};__sol.S.cash=77;__sol.S.bag=1;__sol.S.sales=2;dispatchEvent(new Event('pagehide'))")
@@ -23,6 +23,6 @@ async def main():
   # stuck test: push 8 directions from many spots, old vs new
   js='''()=>{const s=__sol;let st=0,n=0;const K=['w','a','s','d'];return null}'''
   # tap mode still works
-  await g.click('#menuB');await g.click('#mJ');await g.screenshot(path='2.png');await g.click('text=Lanjut main');await g.evaluate('__sol.S.x=48.5;__sol.S.y=88;__sol.cam.x=48.5;__sol.cam.y=88;0');await g.wait_for_timeout(200)
+  await g.click('#menuB');await g.click('#mJ');await g.screenshot(path='2.png');await g.click('text=Keep playing');await g.evaluate('__sol.S.x=48.5;__sol.S.y=88;__sol.cam.x=48.5;__sol.cam.y=88;0');await g.wait_for_timeout(200)
   xy=await g.evaluate('__sol.toCss(51.5,87.5)');await g.touchscreen.tap(*xy);await g.wait_for_timeout(1300);print('tap walk',await g.evaluate('[__sol.S.x,__sol.S.y]'));await g.screenshot(path='3.png');print('ERR',E)
 asyncio.run(main())
