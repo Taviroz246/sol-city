@@ -1,4 +1,4 @@
-# Sol City: aturan yang berlaku (0.17)
+# Sol City: aturan yang berlaku (0.17.1)
 
 **Satu kalimat:** lo penambang yang mulai dari ujung Tata Surya yang gelap dan beku, bergerak planet demi planet mendekati Matahari, nyari kota yang hilang.
 
@@ -23,6 +23,7 @@ Frost Iron → jual → Tas 2 → Tholin Amber → Bor 2 → 3 bagian drone → 
 - **Rover:** bak 40, tidak bisa masuk gua atau naik tangga, muatan aman saat O2 habis, bisa dipanggil ke base.
 - **Salju dalam:** hanya bisa dilewati rover.
 - **Aurora Ice:** meleleh 30 detik setelah yang pertama diambil.
+- **Drone:** hanya menuju titik ore yang masih ada isinya, dan pindah kalau titiknya keburu habis. Dia tidak mengurangi ore di map.
 - **Suar:** mulai 3, maksimal 5, tidak mengisi O2.
 
 ## Waktu
