@@ -21,6 +21,7 @@ The owner goes by "Boss". Talk to him in casual Indonesian (gw/lo) and keep it s
 - `BP`: the workshop's plans (silhouette, known, done). `bwant()`/`BWHY`: when a building is offered and why. `newsTick()`: the passing news card. `PAGE`: menus with a header strip.
 - `opening`: the title film; `scn.k==='down'`: the landing of a new game. Both are skipped with `prefers-reduced-motion`, which the tests set (`reduced_motion='reduce'`).
 - `RIG`/`rigT()`: the old drill on cave floor 1 and the pocket it opens (`S.rig`). Its 8 ore nodes exist only while open and must stay last in `LV[1].nodes`; load calls `rigT()` before restoring ore.
+- Ore pictures: Frost and Meteor Iron are rows in `draw()`; the other six are packed strings pasted from `python3 tools/draw_ores.py`. `MOUTH` (where methane gas comes out) must match `CONES` there. `release()`/`gas`: the methane eruption.
 - `scene()`: scripted scenes (rover, antenna, gate, lift-off). `doing()`: the one context button.
 - `window.__sol` exposes internals for tests and the bot.
 
