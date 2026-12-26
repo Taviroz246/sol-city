@@ -1,4 +1,4 @@
-# Sol City: aturan yang berlaku (0.24)
+# Sol City: aturan yang berlaku (0.25)
 
 **Satu kalimat:** lo penambang yang mulai dari ujung Tata Surya yang gelap dan beku, bergerak planet demi planet mendekati Matahari, nyari kota yang hilang.
 
@@ -42,6 +42,7 @@ Bot yang main sempurna: 34–42 menit, tergantung letak Smelter. Belum ada manus
 
 ## Berikutnya
 - Boss menamatkan Pluto dari awal, lalu 1–2 orang lain mencoba tanpa dijelaskan. Perbaiki dulu sebelum mulai Io.
+- **Meteor Iron (disetujui Boss, 0.25):** mengikuti gaya Frost Iron buatan Boss, batu bulat dengan retakan dan kawah merah menyala (`tools/draw_meteor.py`). Tiap ore nantinya punya bentuk sendiri; warnanya tetap.
 - **Gambar ore buatan Boss:** Frost Iron sudah dipakai sejak 0.16 (`art/frost-iron.png`, aslinya `art/frost-iron-original.png`). Boss cukup menggambar versi penuh; versi yang sudah ditambang dibuat dari gambar itu dengan mengosongkan kristalnya satu per satu, dan bayangan ditambahkan oleh game. Untuk memasang gambar baru: `tools/import_ore.py`. Ore lain masih gambar buatan kode.
 - Arah planet (ide Boss, masih dibahas): tiap planet berdiri sendiri dengan misi sendiri, makin kompleks. Usulan yang belum diputuskan: uang dan alat mulai dari nol di tiap planet.
 - "Perluas base" belum disetujui.

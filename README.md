@@ -2,7 +2,7 @@
 
 Game nambang dan jelajah luar angkasa buat HP. Mulai dari Pluto, bergerak planet demi planet ke arah Matahari, nyari kota yang hilang: Sol City.
 
-**Status:** prototipe 0.24. Pluto bisa dimainkan dari mendarat sampai lepas landas. Planet kedua (Io) belum dibuat.
+**Status:** prototipe 0.25. Pluto bisa dimainkan dari mendarat sampai lepas landas. Planet kedua (Io) belum dibuat.
 
 ## Cara main
 Buka `index.html` di browser. Satu file, tanpa internet, tanpa instalasi.
