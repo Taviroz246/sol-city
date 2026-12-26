@@ -57,19 +57,29 @@ def star(n):     # a burst of six cut points, the biggest snowflake you ever saw
         P=lambda t,q:(cx+ux*t+vx*q,cy+uy*t+vy*q);px=poly([P(0,w*.7),P(4.6,w),P(L,0),P(4.6,-w),P(0,-w*.7)])
         a.put(px,(lambda x,y,vx=vx,vy=vy:c[0] if (x+.5-cx)*vx+(y+.5-cy)*vy>0 else c[1]) if L>9 else c[2])
     px=poly([(cx,cy-4.6),(cx+4.2,cy-2.2),(cx+4.2,cy+2.4),(cx,cy+4.8),(cx-4.2,cy+2.4),(cx-4.2,cy-2.2)]);a.put(px,lit(px,['#ffffff','#b9fbf3','#4fc4cf']),'#1d6f8c');return a.img()
-def methane(n):  # a frozen lump with gas bubbles trapped inside
-    a=Art();c=['#f0ffe0','#8ff0a0','#2f8f78'];body=poly([(8,13),(13,8.6),(21,7.6),(28,11),(32,18),(33,26),(29,32),(21,34.4),(11,34),(4.6,30),(3,22),(4.6,16)])
-    a.put(body,lambda x,y:(lambda v:'#5fc792' if v<8 else '#3fa585' if v<19 else '#2a7a6c')((y-7)+(x-18)*.3))
-    for p in body:
-        if (p[0],p[1]-1) not in body or (p[0],p[1]-2) not in body:a.g[p]=(c[0] if p[0]<22 else c[1]) if p[1]<20 else a.g[p]
-        elif (p[0]-1,p[1]) not in body:a.g[p]=c[1]
-    B=[(14,18,4.6),(25,23,4.1),(12.5,28,3.2),(22.5,13.5,2.7),(20.5,30,2.6)]
-    for i,(x0,y0,r) in enumerate(B):
-        px=ell(x0,y0,r,r)
-        if i<n:
-            a.put(px,lambda x,y:'#c8f8b8' if (x+.5-x0)*.6+(y+.5-y0)*.8<r*.25 else c[1],'#1f5a52')
-            for q in ell(x0-r*.35,y0-r*.38,r*.34+.3,r*.34+.3):a.g[q]='#ffffff'
-        else:a.put(px,lambda x,y:'#184a48' if y<y0 else '#1f5a52','#143c40')
+CONES=((17,9,3.4,31.5,12.5),(27.6,20,2.5,33.4,7.4),(7.6,22,2.3,33.8,6.8),(21.6,27.4,1.7,35.2,5),(12.8,28.4,1.6,35.6,4.6))   # x, mouth, half width there, foot, half width there
+def methane(n):  # small ice volcanoes; every ore taken blows the top off one, the smallest first
+    a=Art();c=['#f0ffe0','#8ff0a0','#2f8f78'];base(a,['#3f9a80','#1f5a52','#173f40'],[(3,31),(9,29.6),(27,29.6),(33,31),(34.4,33.4),(29,36),(7,36),(1.6,33.4)])
+    for k,(x,top,w,b,m) in enumerate(CONES):
+        if k>=n:            # a broken stump, dark inside
+            h=min(7,(b-top)*.42);t=b-h;W0=m*.8
+            px=poly([(x-W0,t+1.6),(x-W0*.55,t-1),(x-W0*.2,t+1.4),(x+W0*.3,t-.4),(x+W0*.6,t+1.8),(x+W0,t+.4),(x+m,b),(x-m,b)])
+            a.put(px,lambda X,Y,x=x,m=m:'#8fd8a8' if X+.5<x-m*.35 else '#4fae88' if X+.5<x+m*.3 else '#256f62')
+            for p in ell(x,t+2,W0*.62,1.5 if m>5 else 1.1)&px:a.g[p]='#12343a'
+            continue
+        D=lambda q:w+(m-w)*q;H1=b-top
+        px=poly([(x-w,top+.8),(x-w*.3,top-.6),(x+w*.35,top+.5),(x+w,top-.4),(x+D(.24),top+H1*.34),(x+D(.56),top+H1*.66),(x+m,b),(x-m,b),(x-D(.6),top+H1*.68),(x-D(.22),top+H1*.36)])
+        def f(X,Y,x=x,top=top,b=b,w=w,m=m):
+            t=(Y-top)/(b-top);u=(X+.5-x)/(w+(m-w)*t+.4);z=.16*((Y//3)%2);return c[0] if u<-.42+z else c[1] if u<.22+z else c[2]
+        a.put(px,f);hole=ell(x,top+1.2,w-.7,1.5 if w>3 else 1)&px
+        for p in hole:a.g[p]='#12343a'
+        for X,Y in hole:
+            if (X,Y+1) in px-hole:a.g[X,Y+1]=c[0] if X<x+1 else c[1]
+        if w>2.4:
+            for q,l in ((-.25,.5),(.3,.34)):
+                for i in range(int((b-top)*l)):
+                    p=(int(x+q*w+q*i*.55+(i//2%2)*.8),int(top+4+i))
+                    if p in px:a.g[p]='#1f6a5c'
     return a.img()
 def charon(n):   # one big cut gem hanging over broken stone
     a=Art();c=['#fff6cc','#ffd447','#d9742a'];base(a,['#6e5a48','#5a4632','#3c2e2a'],[(8,31.6),(12,30),(15,32),(21,32),(25,30),(29,31.6),(30,34.2),(25,35.6),(11,35.6),(7,34.2)])
