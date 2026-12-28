@@ -1,4 +1,6 @@
-# Suryanaut: aturan yang berlaku (0.28)
+# Suryanaut: aturan yang berlaku (0.29)
+
+- **Pesawat dan drone (Boss, 28 Des 2026):** pesawat "Capsule" dan drone "Little Robot". Bor dan kargo drone berubah tiap upgrade. Jendela tangki kiri = mesin Aurora, kanan = bahan bakar. Digambar oleh `tools/draw_ship.py`.
 
 - **Nama (Boss, 28 Des 2026):** gamenya Suryanaut. Sol City tetap nama kota yang hilang di cerita. Logo B: satu baris, matahari terbit dari U, roket di A kedua; digambar oleh `tools/draw_logo.py`.
 
