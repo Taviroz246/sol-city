@@ -1,4 +1,6 @@
-# Sol City: aturan yang berlaku (0.26)
+# Suryanaut: aturan yang berlaku (0.28)
+
+- **Nama (Boss, 28 Des 2026):** gamenya Suryanaut. Sol City tetap nama kota yang hilang di cerita. Logo B: satu baris, matahari terbit dari U, roket di A kedua; digambar oleh `tools/draw_logo.py`.
 
 **Satu kalimat:** lo penambang yang mulai dari ujung Tata Surya yang gelap dan beku, bergerak planet demi planet mendekati Matahari, nyari kota yang hilang.
 

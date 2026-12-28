@@ -1,4 +1,6 @@
-# Sol City
+# Suryanaut (called "Sol City" until 0.27)
+
+Sol City is still the lost city in the story. The repo, the address and the save keys keep the old name on purpose.
 
 Mobile-first mining and exploration game. One self-contained `index.html`: canvas 2D, Web Audio, no libraries, no network. The font (Jersey 25, OFL) is embedded.
 
@@ -22,6 +24,8 @@ The owner goes by "Boss". Talk to him in casual Indonesian (gw/lo) and keep it s
 - `opening`: the title film; `scn.k==='down'`: the landing of a new game. Both are skipped with `prefers-reduced-motion`, which the tests set (`reduced_motion='reduce'`).
 - `RIG`/`rigT()`: the old drill on cave floor 1 and the pocket it opens (`S.rig`). Its 8 ore nodes exist only while open and must stay last in `LV[1].nodes`; load calls `rigT()` before restoring ore.
 - Ore pictures: Frost and Meteor Iron are rows in `draw()`; the other six are packed strings pasted from `python3 tools/draw_ores.py`. `MOUTH` (where methane gas comes out) must match `CONES` there. `release()`/`gas`: the methane eruption.
+- Title logo: the images in `#title h1` are written by `python3 tools/draw_logo.py index.html`. `.s` = sun up and rocket lit, `.p` = text and button shown.
+- No `stroke()` or `setLineDash()` in `draw()`: they stutter in Firefox. Use `ringPic`, `hosePic`, `dashPic`, `ray()`, `line()` (`tests/test_no_strokes.py` checks).
 - `scene()`: scripted scenes (rover, antenna, gate, lift-off). `doing()`: the one context button.
 - `window.__sol` exposes internals for tests and the bot.
 
