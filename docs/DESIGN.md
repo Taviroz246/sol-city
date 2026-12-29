@@ -1,4 +1,11 @@
-# Suryanaut: aturan yang berlaku (0.29)
+# Suryanaut: aturan yang berlaku (0.33)
+
+- **Bangunan base (Boss, 29 Des 2026):** digambar oleh `tools/draw_base.py`. Peti di Storage mengikuti isi gudang, tungku Smelter menyala hanya saat bekerja, pintu garasi tertutup kalau rover parkir di dekatnya.
+- **Efek nambang (Boss, 29 Des 2026):** tiap ore punya efek sendiri; Frost Iron sengaja sederhana. Hanya tampilan.
+- **Mulut gua (Boss, 29 Des 2026): seram.** Lampu tua mati; berkedip sekitar 2 detik saat es pecah, lalu mati lagi. Menyala terus hanya setelah semua 10 catatan ditemukan.
+- **Star Ice (Boss, 29 Des 2026):** tidak dipakai di Pluto, hanya petunjuk halus. "Sell all" melewatinya, tetapi bisa dijual sendiri.
+- **Jurnal (Boss, 29 Des 2026):** tidak wajib, tanpa hitungan, bukan tujuan. Hadiah rahasia (foto kru dan lampu di helm) tidak memberi keuntungan.
+- **4 planet, lalu Sol City (Boss, 29 Des 2026).** Foto kru berisi lima orang, satu wajah terbuka di tiap planet.
 
 - **Pesawat dan drone (Boss, 28 Des 2026):** pesawat "Capsule" dan drone "Little Robot". Bor dan kargo drone berubah tiap upgrade. Jendela tangki kiri = mesin Aurora, kanan = bahan bakar. Digambar oleh `tools/draw_ship.py`.
 
