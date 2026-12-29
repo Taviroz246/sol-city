@@ -1,4 +1,4 @@
-# Suryanaut: aturan yang berlaku (0.33)
+# Suryanaut: aturan yang berlaku (0.34)
 
 - **Bangunan base (Boss, 29 Des 2026):** digambar oleh `tools/draw_base.py`. Peti di Storage mengikuti isi gudang, tungku Smelter menyala hanya saat bekerja, pintu garasi tertutup kalau rover parkir di dekatnya.
 - **Efek nambang (Boss, 29 Des 2026):** tiap ore punya efek sendiri; Frost Iron sengaja sederhana. Hanya tampilan.
