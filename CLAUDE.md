@@ -27,6 +27,7 @@ The owner goes by "Boss". Talk to him in casual Indonesian (gw/lo) and keep it s
 - Ship and drone: packed in `ART` by `python3 tools/draw_ship.py index.html`. `SHIP` = door open on the ground, `SHIPF` = flying. `bot(flicker, eyes)` = the drone with its current drill and cargo; `tanks()` draws the engine and fuel windows.
 - Base buildings: packed in `BASE` by `python3 tools/draw_base.py index.html`; `bnow(i)` = how a building looks right now.
 - Mining effects: `oreFx(o,k,big)` and `sparks()`; drawn by `drawFx()`. `soon` = a card that waits for an effect.
+- Poles, chests, key, hatch, stairs, cave exit, flare, broken rover, antenna: packed in `PROP` by `python3 tools/draw_props.py index.html`.
 - Cave mouth, lamp and crew photo: packed in `GAPE` by `python3 tools/draw_cave.py index.html`. `lampOn()`, `caveAir()` (mist, wind, quieter music). `STORY` = note order; a new chest must be added there.
 - Title logo: the images in `#title h1` are written by `python3 tools/draw_logo.py index.html`. `.s` = sun up and rocket lit, `.p` = text and button shown.
 - No `stroke()` or `setLineDash()` in `draw()`: they stutter in Firefox. Use `ringPic`, `hosePic`, `dashPic`, `ray()`, `line()` (`tests/test_no_strokes.py` checks).
