@@ -31,7 +31,7 @@ The owner goes by "Boss". Talk to him in casual Indonesian (gw/lo) and keep it s
 - Cave mouth, lamp and crew photo: packed in `GAPE` by `python3 tools/draw_cave.py index.html`. `lampOn()`, `caveAir()` (mist, wind, quieter music). `STORY` = note order; a new chest must be added there.
 - Title logo: the images in `#title h1` are written by `python3 tools/draw_logo.py index.html`. `.s` = sun up and rocket lit, `.p` = text and button shown.
 - No `stroke()` or `setLineDash()` in `draw()`: they stutter in Firefox. Use `ringPic`, `hosePic`, `dashPic`, `ray()`, `line()` (`tests/test_no_strokes.py` checks).
-- `ways()`: the signs that point home (yellow ship), to the goal (purple flag, `goalPos()`) and to a lost drone part (red robot). `nudge` = arrows beside the astronaut; `wayTick()` decides when.
+- `wayHome()`: the only sign in the game, the yellow ship that points home. Boss (30 Dec 2026): missions and drone parts get no sign, so mission texts must name a direction or a landmark.
 - `scene()`: scripted scenes (rover, antenna, gate, lift-off). `doing()`: the one context button.
 - `window.__sol` exposes internals for tests and the bot.
 
