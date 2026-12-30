@@ -1,4 +1,4 @@
-# Suryanaut: aturan yang berlaku (0.38)
+# Suryanaut: aturan yang berlaku (0.39)
 
 - **Bangunan base (Boss, 29 Des 2026):** digambar oleh `tools/draw_base.py`. Peti di Storage mengikuti isi gudang, tungku Smelter menyala hanya saat bekerja, pintu garasi tertutup kalau rover parkir di dekatnya.
 - **Efek nambang (Boss, 29 Des 2026):** tiap ore punya efek sendiri; Frost Iron sengaja sederhana. Hanya tampilan.
@@ -28,10 +28,10 @@ Dokumen konsep lengkap dan riwayat keputusannya ada di Project Claude (`claude/s
 - Makin mahal ore, makin lama ditambang.
 
 ## Alur Pluto
-Frost Iron → jual → Tas 2 → Tholin Amber → Bor 2 → 3 bagian drone → pole O2 → Methane dan Meteor → Pemanas → cairin es gua → Smelter → Night Quartz → **rover** (10 Batang Quartz) → antena di bukit utara → gerbang → **mesin** (6 Batang Aurora) → 2 kunci palka → Bor 4 ($450 + 10 Batang Meteor) → 3 Charon Crystal → potongan peta → 60 bahan bakar → lepas landas → orbit Io ("Mendarat di update berikutnya").
+Frost Iron → jual → Tas 2 → Tholin Amber → Bor 2 → 3 bagian drone → pole O2 → Methane dan Meteor → Pemanas → cairin es gua → Smelter → Night Quartz → **rover** (10 Batang Quartz) → antena di bukit utara → gerbang → **mesin** (6 Batang Aurora) → 2 kunci palka → Bor 4 ($450 + 10 Batang Meteor) → 3 Charon Crystal → potongan peta → 40 bahan bakar → lepas landas → orbit Io ("Mendarat di update berikutnya").
 
 ## Aturan penting
-- **Smelter:** 1 ore → 1 batang (jual 2× harga), 2 Methane → 1 bahan bakar. Makin pendek belt, makin cepat.
+- **Smelter:** 1 ore → 1 batang (jual 2× harga), 2 Methane → 1 bahan bakar. Makin pendek belt, makin cepat. Tangki 40 (dulu 60, turun di 0.39 setelah Boss menunggu 8 menit di akhir); menu Smelter menyebut sisa waktunya dan berapa kalau Smelter didekatkan (`fuelSay()`, `bestSpot()`).
 - **Rover:** bak 40, tidak bisa masuk gua atau naik tangga, muatan aman saat O2 habis, bisa dipanggil ke base.
 - **Salju dalam:** hanya bisa dilewati rover.
 - **Aurora Ice:** meleleh 30 detik setelah yang pertama diambil.
