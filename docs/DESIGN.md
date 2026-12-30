@@ -1,4 +1,4 @@
-# Suryanaut: aturan yang berlaku (0.34)
+# Suryanaut: aturan yang berlaku (0.38)
 
 - **Bangunan base (Boss, 29 Des 2026):** digambar oleh `tools/draw_base.py`. Peti di Storage mengikuti isi gudang, tungku Smelter menyala hanya saat bekerja, pintu garasi tertutup kalau rover parkir di dekatnya.
 - **Efek nambang (Boss, 29 Des 2026):** tiap ore punya efek sendiri; Frost Iron sengaja sederhana. Hanya tampilan.
@@ -19,6 +19,7 @@ Dokumen konsep lengkap dan riwayat keputusannya ada di Project Claude (`claude/s
 - Sudut kamera, rasa jalan, dan rasa nambang.
 - Tebal kabut di atas bukit.
 - Gua tanpa pole O2 dan tanpa panah pulang (panah muncul hanya saat O2 di bawah garis), supaya map dihafal.
+- Hanya jalan pulang yang punya penunjuk arah (lencana kapal kuning dengan jarak). Misi dan bagian drone tidak diberi penunjuk (LOCKED, Boss 30 Des 2026): teks misi menyebut arah atau ciri tempat, bagian drone ditandai bunyi helm yang makin cepat dan keras.
 - 5 ciri besar per lantai gua, tersebar rata: yang terdekat sekitar 5 detik jalan.
 - Tanah base tidak diratakan; pemain menyesuaikan bangunan dengan map.
 - Tidak semua batu jadi bukit.
